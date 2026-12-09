@@ -1,9 +1,9 @@
 <script setup>
 // Prototype "View Map" field — behaves EXACTLY like the library ViewMapField
 // (live HotelMap preview in the rail + full-screen map dialog + "View Map"
-// button), but driven by OUR 60-hotel dataset instead of the hardcoded Nashville
-// sample. HotelMap itself handles the key states (loads the map when a build-time
-// VITE_GOOGLE_MAPS_API_KEY is set, otherwise shows its own "paste a key" form).
+// button), but driven by OUR 60-hotel dataset instead of the shared map sample.
+// HotelMap itself handles the key states (loads the map when a build-time
+// VITE_GOOGLE_MAPS_API_KEY is set, otherwise shows a quiet "Map unavailable" note).
 // Zero library changes — this only composes the real HotelMap + DsModal.
 import { ref, computed, onMounted } from 'vue'
 import HotelMap from '@lib/components/HotelMap.vue'

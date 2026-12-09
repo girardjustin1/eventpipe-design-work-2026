@@ -179,7 +179,7 @@ async function initMap () {
     const g = await loadGoogleMaps()
     gmaps = g
     const center = props.center || props.eventLocation ||
-      (props.hotels.length ? { lat: props.hotels[0].lat, lng: props.hotels[0].lng } : { lat: 36.1627, lng: -86.7816 })
+      (props.hotels.length ? { lat: props.hotels[0].lat, lng: props.hotels[0].lng } : { lat: 38.982, lng: -94.67 }) // sample venue, Overland Park KS
     map = new g.Map(mapEl.value, {
       center, zoom: props.zoom, mapId: props.mapId,
       mapTypeControl: false, streetViewControl: false, fullscreenControl: false, clickableIcons: false,

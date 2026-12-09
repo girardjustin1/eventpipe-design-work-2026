@@ -7,15 +7,11 @@ import Filter from '../../components/browse/Filter.vue'
 import SortDropdown from '../../components/browse/SortDropdown.vue'
 import AllFiltersDialog from '../../components/browse/AllFiltersDialog.vue'
 import HotelMap from '../../components/HotelMap.vue'
+import { mapHotels, eventLocation } from '../../components/browse/map-sample'
 
-// A few hotels + the event venue for the sidebar map.
-const sidebarHotels = [
-  { id: '1', name: 'Hilton Nashville Downtown', location: 'Nashville, TN', lat: 36.1567, lng: -86.7790, price: 250, rating: 4.5, reviews: 120 },
-  { id: '2', name: 'Omni Nashville Hotel', location: 'Nashville, TN', lat: 36.1583, lng: -86.7758, price: 289, rating: 4.6, reviews: 980 },
-  { id: '3', name: 'The Hermitage Hotel', location: 'Nashville, TN', lat: 36.1652, lng: -86.7836, price: 415, rating: 4.8, reviews: 540 },
-  { id: '4', name: 'JW Marriott Nashville', location: 'Nashville, TN', lat: 36.1554, lng: -86.7812, price: 332, rating: 4.7, reviews: 760 },
-]
-const sidebarEvent = { lat: 36.1592, lng: -86.7785, label: 'Tournament venue' }
+// A few hotels + the event venue for the sidebar map (the shared Kansas City sample).
+const sidebarHotels = mapHotels.slice(0, 4)
+const sidebarEvent = eventLocation
 
 export default {
   title: 'User Journey/02 · Browse Hotels/Parts/Left Rail/Search & Filters',
