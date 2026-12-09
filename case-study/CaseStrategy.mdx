@@ -1,0 +1,59 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import prestoDetails from './shots/presto-details.jpg'
+import adminFees from './shots/admin-fees.jpg'
+import { Page, PageHeader, Section, ShotRow, Compare, Columns, Note, Cta, NextUp, Count, sb } from './ui'
+import { PRESTO, ADMIN } from './facts'
+
+<Meta title="Case study/Two products, one platform" />
+
+<Unstyled>
+<Page>
+  <PageHeader
+    eyebrow="Case study · 3 of 7"
+    title="Two products, one platform."
+    lead="The strategy was to give both products the same structure underneath and let them differ only where their users differ."
+  />
+
+  <Section>
+    <ShotRow
+      columns={2}
+      shots={[
+        { src: prestoDetails, alt: 'A Presto hotel page: large photos, navy buttons, generous spacing', label: 'Presto: calm and roomy', note: 'One decision per screen, for someone who books a few times a year.', href: sb('presto-booking-hotel-details-book-reservation--page') },
+        { src: adminFees, alt: 'An EventPipe admin settings page: a left navigation, compact form fields and blue actions', label: 'EventPipe Admin: dense and quick', note: 'Many settings per screen, for someone who is here all day.', href: sb('eventpipe-admin-design-requests-multiple-secondary-fees-screens-01-·-event-fees--two-fees') },
+      ]}
+    />
+  </Section>
+
+  <Section eyebrow="The system" title="What matches, and what is different on purpose.">
+    <Compare
+      head={['', 'Presto', 'EventPipe Admin', 'Why']}
+      rows={[
+        ['Token structure', 'Three tiers: raw colors, named roles, component theme', 'The same three tiers', 'Change a brand color in one place and every component follows, in either product.'],
+        ['Corner radius', '4 px', '4 px', 'The simplest signal that the two belong together.'],
+        ['Navy #01113E', 'The action color', 'The app chrome', 'One shared color, used for the thing each product shows most.'],
+        ['Focus ring and tabs', 'Matched', 'Matched', 'Keyboard focus and tabs behave the same wherever you are.'],
+        ['Action color', 'Navy', 'Azure #2561FA', 'A guest sees one clear action. An admin screen has many, and needs them to stand out from navy chrome.'],
+        ['Typeface', 'PT Sans, 400 and 700', 'Product Sans, with a true medium', 'The admin matches the typeface of the production app. Presto uses an open typeface in two weights.'],
+        ['Layout', `Phones first, at ${PRESTO.phoneRange}`, `Desktop, on ${ADMIN.controlHeight} controls`, 'A guest books on a phone. A housing manager works in tables and forms.'],
+      ]}
+    />
+  </Section>
+
+  <Section eyebrow="The structure" title="The same shape in both libraries." tone="wash">
+    <Columns
+      columns={3}
+      items={[
+        { label: 'Foundations', title: 'Tokens that read live', body: <>Color, type, spacing, radius, elevation and motion. The specimen pages read the real token values, so the documentation cannot drift from the product. <Cta href={sb('presto-booking-foundations-colors--docs')}>Presto colors</Cta> <Cta href={sb('eventpipe-admin-foundations-colors--docs')}>Admin colors</Cta></> },
+        { label: 'Components', title: 'Grouped by what they do', body: <><b><Count of="prestoComponents" /></b> in Presto and <b><Count of="adminComponents" /></b> in the admin, in the same groups: actions, forms, feedback, layout, media, content. <Cta href={sb('presto-booking-components-actions-button--docs')}>Presto button</Cta> <Cta href={sb('eventpipe-admin-components-actions-button--docs')}>Admin button</Cta></> },
+        { label: 'Pages', title: 'Built from the components', body: <>The {PRESTO.steps}-step booking journey and the {ADMIN.pages} admin pages are assembled from the components above. Nothing on a page is drawn specially for it. <Cta href={sb('presto-booking-user-journey-journey-map--docs')}>Journey map</Cta></> },
+      ]}
+    />
+  </Section>
+
+  <Note title="One library, two themes">
+    <p>Both products are themes of the same component framework, and each one restyles it globally. To show them side by side, every stylesheet in this library is scoped to its product, and the page loads the right theme for whatever you open. Each of the <Count of="stories" /> stories was compared against its original and renders the same.</p>
+  </Note>
+
+  <NextUp href={sb('case-study-process--docs')} label="Next · 4 of 7" title="Process" />
+</Page>
+</Unstyled>

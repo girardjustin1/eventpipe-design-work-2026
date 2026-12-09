@@ -1,0 +1,77 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { Go } from './_blocks'
+import tileDots from './patterns/tile-dots.svg'
+
+<Meta title="Start Here/What's new" />
+
+<div className="sh">
+
+<div className="sh-band" style={{ '--sh-art': `url("${tileDots}")` }}>
+  <div className="sh-eyebrow">Start Here</div>
+  <h1 className="sh-h1">What's new</h1>
+  <p className="sh-lede">Changes to this Storybook, newest first. Each entry says what changed and links to where that work lives now.</p>
+</div>
+
+<div className="sh-section">
+  <h2 className="sh-h2" id="november-2026">November 2026</h2>
+  <div className="sh-steps">
+    <div className="sh-step">
+      <span className="sh-step__n">25</span>
+      <div className="sh-step__title">Nov 25, 2026 · "On this page" links work again</div>
+      <div className="sh-step__text">
+        <p>The "On this page" panel now lists only the page's own sections, not the headings inside each example. Every link in it jumps to its section. Open modals, side panels and the cart fly-out now stay inside their example box, so they no longer cover the page or stop it from scrolling.</p>
+        <div className="sh-links"><Go page="Start Here/How to browse" className="sh-link">How to browse</Go></div>
+      </div>
+    </div>
+    <div className="sh-step">
+      <span className="sh-step__n">25</span>
+      <div className="sh-step__title">Nov 25, 2026 · Statuses set, and type and corner pages fixed</div>
+      <div className="sh-step__text">
+        <p>Team Name Qualifiers and Custom Fees are now Approved. The Typography page now names PT Sans and its two weights (400 and 700). The Border Radius page now shows the real 4px corners. Both pages read their values from the CSS.</p>
+        <div className="sh-links"><Go page="Design Requests/Overview" className="sh-link">Design Requests</Go><Go to="foundations-typography--docs" className="sh-link">Typography</Go><Go to="foundations-border-radius--docs" className="sh-link">Border Radius</Go></div>
+      </div>
+    </div>
+    <div className="sh-step">
+      <span className="sh-step__n">25</span>
+      <div className="sh-step__title">Nov 25, 2026 · The sidebar is reorganized into areas</div>
+      <div className="sh-step__text">
+        <p>The sidebar now reads in the order people work: Start Here, Design System, User Journey, Edge Cases, Design Requests and Eventpipe Labs, then Archive. Edge Cases is a new area for what a page does when something is empty, slow, wrong, full or out of time.</p>
+        <div className="sh-links"><Go page="Start Here/How to browse" className="sh-link">How to browse</Go><Go page="Edge Cases/Overview" className="sh-link">Edge Cases</Go></div>
+      </div>
+    </div>
+    <div className="sh-step">
+      <span className="sh-step__n">13</span>
+      <div className="sh-step__title">Oct 13, 2026 · Team Name Qualifiers: one shared team dropdown</div>
+      <div className="sh-step__text">
+        <p>From Drew's Oct 13 feedback (REQ-157 to REQ-166). Guests type in the Team name field to search, and a check marks the chosen team. Book Reservation and Group Block share this dropdown. Book Reservation has no Add Team button: a typed-in team saves with the reservation. "I'm not with a team" still asks for age division and gender. PR #43.</p>
+        <div className="sh-links"><Go to="team-name-qualifiers-book-reservation-team-name-select--docs" className="sh-link">Team Name Select</Go></div>
+      </div>
+    </div>
+    <div className="sh-step">
+      <span className="sh-step__n">8</span>
+      <div className="sh-step__title">Oct 8, 2026 · Team Name Qualifiers: the Group Block team flow</div>
+      <div className="sh-step__text">
+        <p>The Group Block team step (REQ-153 to REQ-156), then matched to the Group Block design doc: the organizer adds one team at a time, picked from a searchable dropdown or typed in. In the prototype, the event setup toggles moved to an "Admin settings" panel. PR #42.</p>
+        <div className="sh-links"><Go to="team-name-qualifiers-group-block-contact-teams--docs" className="sh-link">Contact and Teams</Go></div>
+      </div>
+    </div>
+    <div className="sh-step">
+      <span className="sh-step__n">7</span>
+      <div className="sh-step__title">Oct 7, 2026 · Team Name Qualifiers: both team list setups</div>
+      <div className="sh-step__text">
+        <p>The Book Reservation Team name field now works whether the event shows its team list or hides it (REQ-150 to REQ-152). A listed team asks for age division and gender. "I'm not with a team" adds one step to confirm. PR #41.</p>
+        <div className="sh-links"><Go to="team-name-qualifiers-book-reservation-checkout-contact-qualifiers--docs" className="sh-link">Checkout Contact and Qualifiers</Go></div>
+      </div>
+    </div>
+    <div className="sh-step">
+      <span className="sh-step__n">7</span>
+      <div className="sh-step__title">Oct 7, 2026 · Team Name Qualifiers begins</div>
+      <div className="sh-step__text">
+        <p>A new workstream on where a team name and its qualifiers (age division, gender, guest type) are captured, carried and confirmed. Its components are copies in <code>src/components/teamname/</code>, so the original booking components are untouched. PR #40.</p>
+        <div className="sh-links"><Go page="Design Requests/Team Name Qualifiers/Overview" className="sh-link">Team Name Qualifiers</Go></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>

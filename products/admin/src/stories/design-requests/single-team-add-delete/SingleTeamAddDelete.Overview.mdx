@@ -1,0 +1,96 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Design Requests/Single-Team Add and Delete/Overview" />
+
+# Single-Team Add and Delete
+
+Teams Management · spec by Evan Marlow (draft 5 Nov 2026) · eng lead Martin Kline.
+**Status:** draft designs: the project's open item, "Designs for relevant UI components".
+
+Hoco users can add teams today only through the Registration Data Uploader, and remove them only with the event-level batch delete. This adds two functions, built together: **add one team** from the Compliance page through a create mode on Team Edit, and **delete one team** from Team Edit. Both reuse the rules the uploader and batch delete already follow.
+
+## The design at a glance
+
+- **Team Edit** uses the current app's single column (no side-by-side inputs) in both modes.
+- **Create mode:** Event Name with Cancel / Save Team on top, then the page as it is today: Goals & Restrictions, Team / Org Information, Communications. Compliance Credits and Notes are left out until the team exists. Save lands on the team's normal page.
+- **Event Name is a type-ahead**, the same control as the Compliance filter: type 4 characters, pick one event. The Compliance filter's Event Name works that way too, so STA-2's preselect is the event picked there.
+- **Delete Team** lives in the header's **•••** menu (C). Alternatives A (header button), B (beside Save Changes) and D (bottom section) are kept for comparison on **Components › Delete Team Placement** and in the Prototype's **Delete Team A / B / C / D** toggle.
+- **Success message** after a delete links to **View in Reconciliation**.
+- **Activity log entry** is a plain row.
+- **Out of scope:** BigQuery, and the Reconciliation pages (Screens › 05 is reference only, with no UI changes).
+
+## Where it lives in the app
+
+The admin app (blitz): **Compliance** in the left nav (the team list), and **Team Edit**, the team drill-in at `/<company>/registration/<team id>/eventId-<event id>/edit`. The delete's log entry lands on the event's **Activity Logs** tab.
+
+## The journey: every UX ticket, connected
+
+The **Prototype** runs this end to end. Each step, the tickets it covers, and the component that designs it:
+
+| # | Step | Tickets | Designed in |
+| --- | --- | --- | --- |
+| 1 | On **Compliance**, open **Add/Update Teams ▾** (beside Export ▾) | STA-1 · REQ-179 | Components › Add-Update Teams Button |
+| 2 | Choose **Add single team**, then Team Edit opens in create mode | STA-3 · REQ-185 | Components › Team Edit Header (create) |
+| 3 | Pick the **Event Name** (type-ahead), preselected if the list was filtered to an event | STA-2 · REQ-184 | Components › Event Field |
+| 4 | Fill in the Details; **Save** runs the uploader's validation | STA-4 · REQ-186 | Components › Team Details Form |
+| 5 | Saved: the page becomes the normal Team Edit, with the auto-generated note | STA-3 · STA-5 · REQ-187 | Components › Auto-Generated Note |
+| 6 | On Team Edit, **Delete Team** from the header's ••• menu | STD-1 · REQ-178 | Components › Delete Team Placement |
+| 7 | The confirmation modal (Cancel is the default) | STD-2 · REQ-180 | Components › Delete Confirmation Modal |
+| 8 | Confirmed: back on Compliance with a success message | STD-3 · REQ-181 | Components › Delete Success Message |
+| 9 | The event's Activity Logs shows the entry | STD-4 · REQ-182 | Components › Activity Log Entry |
+
+No UI to design: **STA-6 · REQ-188** (team source stored as *Manual*, never shown; the prototype stores it) and **STD-5 · REQ-183** (BigQuery / PipeSights). **REQ-189** in the project is a backend security fix.
+
+## Finding a ticket's design
+
+Every story is tagged with its requirement and its Linear ID (e.g. `STA-1` and `REQ-179`). Use the sidebar's **tag filter** to see everything for one ticket. Component stories also show the ticket above the canvas, linked to Linear, and the Prototype's review bar names the tickets on the current screen.
+
+## Reviewing the form: Autofill
+
+The Prototype's review bar (and the Create Mode screens) carry **Autofill**, review-only:
+
+- **Click to fill**: turn it on, then click any empty field on the create form to fill it with sample data. Filling a field clears its error, as typing would.
+- **Fill ▾**: fills the whole form from a preset: *Complete & valid* · *Generated Team ID* · *Missing required fields* · *Invalid email* · *Duplicate Team ID* · *Duplicate generated ID* · *Clear all*. Error presets run the Save check at once, so their errors show without pressing Save. From any other screen, Fill jumps to the create form first.
+
+## Screens
+
+| Screen | States |
+| --- | --- |
+| **01 · Compliance List** | All events · filtered to an event · after a delete |
+| **02 · Team Edit · Create Mode** | Event Name empty · preselected · Save with errors · click to fill |
+| **03 · Team Edit · Delete** | ••• menu (C) · alternatives A header button, B beside Save Changes, D bottom of the page · the modal · Organizations modal |
+| **04 · Event Activity Logs** | The entry after a delete · Organizations wording |
+| **05 · Event Reconciliation** | Reference only: out of scope, no UI changes. Group Blocks · edge cases · Individual Reservations · after a delete |
+
+## Rules the drafts follow (from the tickets)
+
+- **Add/Update Teams** options: *Upload registration data* (unchanged) and *Add single team*. No role gating.
+- **Create mode** shows Event Name, Goals & Restrictions, Team / Org Information and Communications; tabs, Compliance Credits and Notes appear after the first save. Cancel saves nothing.
+- **Validation:** Team Name **or** Organization Name, plus Contact Email. Team ID optional; if blank, generated (Team Name, Organization Name, or both concatenated). Uniqueness checked within the event after generation. Every failure is an inline error and creates nothing.
+- **Delete:** never on list rows. Modal copy is static. After the delete, back to Compliance with a success message; the team is gone from the list.
+- **Organizations:** "Team" reads "Organization" in the Delete Team button and menu item, the modal and the log entry.
+
+## Built from the current app
+
+The Compliance page, the event Reconciliation page and Activity Logs are rebuilt from the HTT current-app captures (`references/110626`, 6 Nov 2026; Reconciliation 9 Nov 2026):
+
+- **Compliance:** the title, then **Add/Update Teams ▾** (in the Registration Data Uploader's blue spot) and the gray **Export ▾** (Compliance Report · Compliance Credits).
+- **Filtering:** **Filter** opens the current app's inline panel (Entity Name, Event Start Date, Event Producer Company, Event Manager, Event Name, Event Type, Compliance Status, Show Favorites, Clear All / Apply Filters). Applied filters show as **Filtered By:** chips.
+- **Tabs:** **Reconciliation | Compliance**.
+  - The Compliance table has the current app's columns: Event Name · Event Start Date · Team/Org · Compliance Need (label and colored bar) · Goal · Reservations (n) · Nights Booked (n) · Open Group Blocks · Peak Nights Avail. in Blocks · Notes.
+  - The Reconciliation tab lists each event's unlinked group blocks and reservations. A delete adds the team's to its event (STD-3).
+- **Event Reconciliation:** clicking an event on the Reconciliation tab (or **View in Reconciliation** after a delete) opens **Reconciliations for \{event\}**, with **Group Blocks (n) | Individual Reservations (n)** tabs and a card per item: name + status, Registered Teams / Nights Booked (blocks), **Unlinked Team Name · Registered Team Selection · Location · Phone · Email**, **Link** and **Ignore**, and the Group ID / Pipe ID footer. Registered Team Selection is the current app's picker: the groups icon, then a menu with **Search…** and the event's teams grouped under their organization. Contact names, phones and emails are invented.
+- **Edge-case group blocks** (Aspire West, 8): exact name match · the same name twice with no nights · placeholder phone and location · booked under a name that doesn't match the registered team · a club block with one team already linked · a staff hold · a team that isn't registered · a cancelled block. The **edge cases** story labels each one.
+- **Autofill on Reconciliation:** **Click to fill** picks the matching team when you click an empty selection. **Fill ▾** offers *Pick a team for every card* (by name; no match stays empty), *Link with no team picked* (shows the error) and *Clear all*.
+- **Event Name:** create mode's event field uses this label, as the Registration Data Uploader does.
+- **Activity Logs:** the current app's plain **Date/Time · User · Activity** table, with times like "Fri, 11/06/2026 03:15 PM EST".
+
+## Design notes
+
+- **Locked fields on Team Edit:** **Organization Name** is locked; Team Name and Contact Name can be edited.
+- **Create mode's Goals & Restrictions:** Calculated reads "—" until the first save; the overrides can be set right away. Cancel / Save Team sit beside Event Name in the first card.
+- **A new team** starts out needing the event's full goal (e.g. "24 Room Nights").
+- **Generated Team ID** joins the names with no separator ("Garden City LionsMagnolia Elite").
+- **Errors:** inline on each field, plus an alert under Event Name ("Check the highlighted fields"). The build follows how the page already handles validation.
+- **"Team added" toast** confirms the create save, as the current app does.
+- **Not built:** the Registration Data Uploader page. Its menu option shows a note instead.

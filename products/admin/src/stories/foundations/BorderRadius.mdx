@@ -1,0 +1,63 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import * as Stories_ from './BorderRadius.stories.js'
+import { Go } from '../start-here/_blocks'
+import { Band, Ramp, Role, TokenValue, TypeRow, MotionDemo } from './_specimens'
+import art from '../start-here/patterns/tile-arcs.svg'
+
+<Meta of={Stories_} />
+
+<Unstyled>
+<div className="sh">
+
+<Band art={art} title="Border Radius">One 4px corner for cards, fields and buttons. There's also a pill, which goes on rounded buttons and status pills.</Band>
+
+<div className="sh-section">
+  <h2 className="sh-h2">The tokens</h2>
+  <p className="sh-sub">Small, medium and large all resolve to 4px, because the design uses one corner for cards, inputs, buttons and checkboxes. They're still three tokens.</p>
+  <div className="fd-tiles">
+    <div className="fd-shape-tile">
+      <div className="fd-shape" style={{ borderRadius: 'var(--ds-radius-sm)' }} />
+      <span className="fd-type__label">Small</span>
+      <code>--ds-radius-sm</code>
+      <TokenValue name="--ds-radius-sm" />
+      <span className="fd-row__use">Checkboxes, the file field, legend swatches</span>
+    </div>
+    <div className="fd-shape-tile">
+      <div className="fd-shape" style={{ borderRadius: 'var(--ds-radius-md)' }} />
+      <span className="fd-type__label">Medium</span>
+      <code>--ds-radius-md</code>
+      <TokenValue name="--ds-radius-md" />
+      <span className="fd-row__use">Outlined fields, toasts, choice chips</span>
+    </div>
+    <div className="fd-shape-tile">
+      <div className="fd-shape" style={{ borderRadius: 'var(--ds-radius-lg)' }} />
+      <span className="fd-type__label">Large</span>
+      <code>--ds-radius-lg</code>
+      <TokenValue name="--ds-radius-lg" />
+      <span className="fd-row__use">Cards, modals, the data table</span>
+    </div>
+    <div className="fd-shape-tile">
+      <div className="fd-shape" style={{ borderRadius: 'var(--ds-radius-button)' }} />
+      <span className="fd-type__label">Button</span>
+      <code>--ds-radius-button</code>
+      <TokenValue name="--ds-radius-button" />
+      <span className="fd-row__use">Buttons</span>
+    </div>
+    <div className="fd-shape-tile">
+      <div className="fd-shape" style={{ borderRadius: 'var(--ds-radius-pill)' }} />
+      <span className="fd-type__label">Pill</span>
+      <code>--ds-radius-pill</code>
+      <TokenValue name="--ds-radius-pill" />
+      <span className="fd-row__use">Rounded buttons, status pills</span>
+    </div>
+  </div>
+  <p className="fd-note">Avatars and floating buttons use a 50% radius, applied where it's needed. Quasar's own radius is set to 4px as well, through <code>$generic-border-radius</code> in <code>quasar.variables.scss</code>.</p>
+</div>
+
+<div className="fd-foot">
+  <Go to="design-system-foundations-overview--docs" className="sh-link">All foundations</Go>
+  <Go to="foundations-elevation--docs" className="sh-link">Next: Elevation</Go>
+</div>
+
+</div>
+</Unstyled>

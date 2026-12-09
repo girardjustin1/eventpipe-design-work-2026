@@ -1,0 +1,141 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { Go } from './_blocks'
+import tilePipes from './patterns/tile-pipes.svg'
+
+<Meta title="Start Here/Run and check" />
+
+<div className="sh">
+
+<div className="sh-band" style={{ '--sh-art': `url("${tilePipes}")` }}>
+  <div className="sh-eyebrow">Start Here</div>
+  <h1 className="sh-h1">Run and check</h1>
+  <p className="sh-lede">The commands, ports, prototype and checks for this Storybook. Use it when you run the library on your machine or add a part.</p>
+</div>
+
+<div className="sh-section">
+  <h2 className="sh-h2" id="files">Files</h2>
+  <p className="sh-sub">The files you will touch most, all from the repo root.</p>
+  <div className="sh-tablewrap"><table className="sh-table">
+    <thead><tr><th>File</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>package.json</code></td><td>The commands below.</td></tr>
+      <tr><td><code>.storybook/main.js</code></td><td>The three story sources (the case study, Presto and the admin) and the addons. It reads the sidebar order from <code>story-order.js</code>.</td></tr>
+      <tr><td><code>.storybook/story-order.js</code></td><td>The sidebar order.</td></tr>
+      <tr><td><code>.storybook/preview.js</code></td><td>Registers Quasar, picks which product's styles a page gets, and sets the accessibility panel and the "On this page" panel.</td></tr>
+      <tr><td><code>.storybook/manager.js</code></td><td>The sidebar brand, the status dots beside folders, the Implementation panel and the folders that open on load.</td></tr>
+      <tr><td><code>.storybook/product-scope.js</code></td><td>Scopes each product's styles to its own pages.</td></tr>
+      <tr><td><code>products/presto/src/stories/start-here/status.js</code></td><td>The status of each request, idea or folder.</td></tr>
+      <tr><td><code>products/presto/src/stories/start-here/_blocks.js</code></td><td>The building blocks of these docs pages: links, browser frames, status chips and counts read from the Storybook index.</td></tr>
+      <tr><td><code>products/presto/prototype/</code></td><td>The booking prototype. Its <code>README.md</code> lists the links that open a screen directly.</td></tr>
+      <tr><td><code>scripts/smoke-stories.mjs</code></td><td>The page check. See Check, below.</td></tr>
+      <tr><td><code>.github/workflows/pages.yml</code></td><td>Builds the prototype and the Storybook and publishes them to GitHub Pages on every push to <code>main</code>.</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div className="sh-section">
+  <h2 className="sh-h2" id="run">Run</h2>
+  <p className="sh-sub">Run <code>pnpm install</code> once at the repo root. The prototype has no packages of its own, so this one install covers it too.</p>
+  <div className="sh-tablewrap"><table className="sh-table">
+    <thead><tr><th>Command</th><th>What it does</th><th className="num">Port</th></tr></thead>
+    <tbody>
+      <tr><td><code>pnpm storybook</code></td><td>Starts this Storybook. It reloads as you edit.</td><td className="num">6300</td></tr>
+      <tr><td><code>pnpm build-storybook</code></td><td>Builds the static site into <code>storybook-static/</code>.</td><td className="num">none</td></tr>
+      <tr><td><code>pnpm prototype</code></td><td>Starts the booking prototype.</td><td className="num">6310</td></tr>
+      <tr><td><code>pnpm build-prototype</code></td><td>Builds the prototype into <code>.storybook/static/prototype/</code>, so the Storybook build serves it at <code>/prototype/</code>.</td><td className="num">none</td></tr>
+      <tr><td><code>pnpm build</code></td><td>Runs <code>build-prototype</code>, then <code>build-storybook</code>. This is the command the deploy runs.</td><td className="num">none</td></tr>
+      <tr><td><code>pnpm test:stories</code></td><td>The page check, run against a built Storybook. See Check, below.</td><td className="num">none</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+
+<div className="sh-section">
+  <h2 className="sh-h2" id="where-things-are">Where things are</h2>
+  <p className="sh-sub">Paths in this section start at <code>products/presto/</code>. Components live in <code>src/components/</code>. Story files live in <code>src/stories/</code>, in folders that predate the sidebar areas, so a folder name does not always match its area.</p>
+  <pre className="sh-code">{`src/components/
+  *.vue            shared parts: Ds* primitives, GlobalNav, PageFrame,
+                   BookingWidget, CartReview, CartFlyout, HotelMap …
+  browse/          02 · Browse Hotels
+  details/         03 · Hotel Details
+  checkout/        04 · Checkout
+  confirmation/    05 · Confirmation
+  managebooking/   06 · Manage Booking
+  teamname/        Team Name Qualifiers (forks, prefixed Team…)`}</pre>
+  <div className="sh-tablewrap" style={{ marginTop: 16 }}><table className="sh-table">
+    <thead><tr><th>Folder in src/stories/</th><th>Sidebar area</th></tr></thead>
+    <tbody>
+      <tr><td><code>start-here/</code>, <code>Introduction.mdx</code>, <code>Architecture.mdx</code></td><td>Start Here</td></tr>
+      <tr><td><code>foundations/</code>, <code>inputs/</code>, <code>feedback/</code>, <code>layout/</code>, <code>data-display/</code>, <code>navigation/</code>, <code>appshell/</code>, <code>themes/</code>, <code>Colors.stories.js</code></td><td>Design System</td></tr>
+      <tr><td><code>journey/</code> (the journey map and step overviews), <code>landing/</code>, <code>browse/</code>, <code>details/</code>, <code>checkout/</code>, <code>confirmation/</code>, <code>managebooking/</code>, <code>patterns/</code>, <code>UserJourney.mdx</code></td><td>User Journey</td></tr>
+      <tr><td><code>edge-cases/</code>, plus a few files in <code>browse/</code> and <code>patterns/</code></td><td>Edge Cases</td></tr>
+      <tr><td><code>requests/Overview.mdx</code>, <code>requests/CustomFees.mdx</code>, <code>teamname/</code></td><td>Design Requests</td></tr>
+      <tr><td><code>labs/</code>, plus files beside their step, such as <code>checkout/CheckoutPageExpanded.stories.js</code></td><td>Eventpipe Labs</td></tr>
+      <tr><td><code>archive/</code>, <code>checkout/PaymentDialogs.stories.js</code></td><td>Archive</td></tr>
+    </tbody>
+  </table></div>
+  <p className="sh-sub" style={{ marginTop: 14 }}>A story's place in the sidebar comes from its <code>title</code>, not its folder. <code>.storybook/main.js</code> puts <code>Presto Booking</code> in front of every title. To find the file for a page, search the repo for its title without that root.</p>
+</div>
+
+<div className="sh-section">
+  <h2 className="sh-h2" id="check">Check</h2>
+  <p className="sh-sub">Two checks. Run them before you open a pull request.</p>
+  <div className="sh-steps">
+    <div className="sh-step">
+      <span className="sh-step__n">1</span>
+      <div className="sh-step__title">Pages</div>
+      <div className="sh-step__text">Run <code>pnpm build-storybook</code>, then <code>pnpm test:stories</code>. It opens every story and docs page of the build, in both products. It fails if a page renders nothing, shows Storybook's error screen or gets the other product's styles. To check only some pages, add a word that their ids contain: <code>pnpm test:stories checkout</code>.</div>
+    </div>
+    <div className="sh-step">
+      <span className="sh-step__n">2</span>
+      <div className="sh-step__title">Accessibility</div>
+      <div className="sh-step__text">The Accessibility panel under each story runs axe with the WCAG A and AA rule tags set in <code>.storybook/preview.js</code>. It is set to <code>test: 'todo'</code>, so it lists problems and fails nothing. Open the panel on each story you change.</div>
+    </div>
+  </div>
+</div>
+
+<div className="sh-section">
+  <h2 className="sh-h2" id="add-a-part">Add a part</h2>
+  <p className="sh-sub">Five steps, so a new part lands in the right place and its link stays the same.</p>
+  <div className="sh-steps">
+    <div className="sh-step">
+      <span className="sh-step__n">1</span>
+      <div className="sh-step__title">Choose the area by its rule</div>
+      <div className="sh-step__text">Each area has a one-line rule. Pick the one that fits. <Go page="Start Here/How to browse" className="sh-link">The rules</Go></div>
+    </div>
+    <div className="sh-step">
+      <span className="sh-step__n">2</span>
+      <div className="sh-step__title">Give it a title</div>
+      <div className="sh-step__text">The title is its place in the sidebar, for example <code>title: 'Edge Cases/Cart/Cart Flyout'</code>. Leave out the <code>Presto Booking</code> root, which <code>main.js</code> adds.</div>
+    </div>
+    <div className="sh-step">
+      <span className="sh-step__n">3</span>
+      <div className="sh-step__title">Pin its id</div>
+      <div className="sh-step__text">In a new story file, set <code>id:</code> to <code>presto-booking-</code> and the title in lower case with dashes: <code>id: 'presto-booking-edge-cases-cart-cart-flyout'</code>. The link then stays the same if the title moves later. Never change the <code>id:</code> of a file that already has one. A docs page takes its id from its title, so renaming a docs page changes its link.</div>
+    </div>
+    <div className="sh-step">
+      <span className="sh-step__n">4</span>
+      <div className="sh-step__title">Add it to the sidebar order</div>
+      <div className="sh-step__text">Add the title to <code>STORY_ORDER</code> in <code>.storybook/story-order.js</code>, in the spot where it belongs.</div>
+    </div>
+    <div className="sh-step">
+      <span className="sh-step__n">5</span>
+      <div className="sh-step__title">Check it</div>
+      <div className="sh-step__text">Run <code>pnpm build-storybook</code>, then <code>pnpm test:stories</code>, and open the new page's Accessibility panel.</div>
+    </div>
+  </div>
+</div>
+
+<div className="sh-section">
+  <h2 className="sh-h2" id="deploy">Deploy</h2>
+  <p className="sh-sub">A merge to <code>main</code> starts the deploy. Work on a branch, never on <code>main</code>.</p>
+  <ul className="sh-list">
+    <li><code>pages.yml</code> runs on every push to <code>main</code>. It can also be started by hand.</li>
+    <li>It sets up pnpm and Node 22, installs with <code>pnpm install --frozen-lockfile</code>, then runs <code>pnpm build</code>.</li>
+    <li><code>pnpm build</code> builds the prototype into <code>.storybook/static/prototype/</code>, then the Storybook, so the site serves the prototype at <code>/prototype/</code>.</li>
+    <li>The hotel maps read an optional Google Maps key from a repository secret. Without it they show a placeholder.</li>
+    <li>It uploads <code>storybook-static/</code> and deploys it to GitHub Pages. Only one deploy runs at a time, and a newer push cancels one in progress.</li>
+  </ul>
+</div>
+
+</div>

@@ -1,0 +1,515 @@
+// =============================================================
+// Global styles + COMPONENT-LEVEL OVERRIDES.
+// This is where you reshape individual Quasar components beyond
+// what the SASS variables expose. Loaded after Quasar's CSS.
+// =============================================================
+
+// @use rules must come first in Sass.
+@use './tokens.scss';
+@use './typography.scss';
+// Color system (auto-generated): primitives → semantic → utilities.
+@use './ds-palette.scss';        // Tier 1 — raw hue ramps (--ds-palette-*)
+@use './ds-color-tokens.scss';   // Tier 2 — semantic roles (--ds-color-*)
+@use './ds-utilities.scss';      // Tier 3 — bg-ds-*/text-ds-*/border-ds-* helpers
+@use './ds-theme-dark.scss';     // Dark overrides (minimum set) + chart data tokens
+@use './payments-theme.scss';       // Payments — structural helpers only (.payments)
+@use './staff-sign-in.scss';        // Staff Sign-in — the staff sign-in shell (.auth)
+
+// Custom font — Product Sans (matches the existing EventPipe admin app). Referenced
+// from Google's CDN the same way the app does, so no proprietary font files are
+// redistributed here. Latin subset; ships 400 / 500 / 700 (real medium weight).
+@font-face {
+  font-family: 'Product Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Product Sans'), local('ProductSans-Regular'),
+    url('https://fonts.gstatic.com/s/productsans/v10/pxiDypQkot1TnFhsFMOfGShVF9eOYktMqg.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Product Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: local('Product Sans Medium'), local('ProductSans-Medium'),
+    url('https://fonts.gstatic.com/s/productsans/v10/pxicypQkot1TnFhsFMOfGShd5PSbT2lBgGygpg.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Product Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local('Product Sans Bold'), local('ProductSans-Bold'),
+    url('https://fonts.gstatic.com/s/productsans/v10/pxicypQkot1TnFhsFMOfGShdrPKbT2lBgGygpg.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+body {
+  font-family: 'Product Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color: var(--ds-color-text);
+  background-color: var(--ds-color-surface-canvas);
+}
+
+// --- Example component overrides -----------------------------
+// Buttons: crisp 4px corners (matches ref), no shouting caps, regular-weight
+// Product Sans labels (production renders light button text, not bold).
+.q-btn {
+  border-radius: var(--ds-radius-button);
+  text-transform: none;
+  font-weight: var(--ds-font-weight-regular);
+  letter-spacing: 0;
+
+  &.q-btn--rounded {
+    border-radius: var(--ds-radius-pill);
+  }
+}
+
+// --- Standard control height: 40px across the whole library --------
+// Every standard button and single-line outlined field is 40px tall. Excludes
+// auto-height fields (textarea / chip-selects, which must grow) and small dense
+// / round icon buttons.
+.q-btn:not(.q-btn--dense):not(.q-btn--round):not(.q-btn--fab):not(.q-btn--fab-mini) {
+  min-height: 40px;
+}
+// 40px applies to fields laid out the EventPipe way — label ABOVE the control
+// (Form Field / DsInput / DsSelect, which run dense). We deliberately DON'T force
+// a fixed height on fields with an inside floating label: they need vertical room
+// to animate the label to the top on focus, so a hard 40px breaks that. Those
+// keep their natural height; the DS pattern (label above) is the 40px standard.
+.q-field--outlined.q-field--dense:not(.q-field--auto-height) .q-field__control {
+  min-height: 40px;
+  height: 40px; // hard 40px so affixed fields (e.g. search w/ icon) match plain ones
+}
+
+// --- Flat-by-default: no elevation on buttons / button groups -
+// Quasar renders button elevation on the `:before` pseudo-element, and
+// bumps it on hover/active. Flatten it in every state so the unelevated
+// look is the default.
+.q-btn--standard:before,
+.q-btn--push:before,
+.q-btn--standard:hover:before,
+.q-btn--standard:focus:before,
+.q-btn--standard:active:before,
+.q-btn--standard.q-btn--active:before,
+.q-btn--push:hover:before,
+.q-btn--push:active:before,
+.q-btn-group--standard:before,
+.q-btn-group--push:before,
+.q-btn-group--standard,
+.q-btn-group--push,
+.q-btn-group {
+  box-shadow: none !important;
+}
+
+// Button group: a light divider between buttons to separate them. Uses the
+// button's own text color at 35% so it reads as a light line on both the dark
+// (Zinc) filled group and the light outline group.
+.q-btn-group > .q-btn-item:not(:first-child) {
+  border-left: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+}
+
+// Inputs: no shadow. The "standout" variant is shadow-based — flatten it
+// so fields stay on the same elevation as the rest of the form.
+.q-field--standout .q-field__control,
+.q-field--standout.q-field--highlighted .q-field__control {
+  box-shadow: none !important;
+}
+// Standout focus: Quasar hardcodes a #000 background (unreadable with our
+// near-black brand). Use a subtle light grey + dark text instead.
+.q-field--standout.q-field--highlighted .q-field__control {
+  background: var(--ds-palette-zinc-100);
+}
+.q-field--standout.q-field--highlighted .q-field__native,
+.q-field--standout.q-field--highlighted .q-field__input,
+.q-field--standout.q-field--highlighted .q-field__prefix,
+.q-field--standout.q-field--highlighted .q-field__suffix,
+.q-field--standout.q-field--highlighted .q-field__prepend,
+.q-field--standout.q-field--highlighted .q-field__append {
+  color: var(--ds-color-text);
+}
+
+// Cards / containers: custom radius + the subtle standard container border
+// (--ds-color-border-container, #DFDFDF) + elevation token.
+.q-card {
+  border-radius: var(--ds-radius-lg);
+  border: 1px solid var(--ds-color-border-container);
+  box-shadow: var(--ds-shadow-card);
+}
+// Our `flat bordered` cards carry Quasar's `.no-shadow` helper (box-shadow:none
+// !important). Beat it with equal-!important + higher specificity so bordered
+// DS cards keep the production glow.
+.q-card.q-card--bordered { box-shadow: var(--ds-shadow-card) !important; }
+
+// Divider (QSeparator): default to the DS border token so every plain rule is
+// the same light graphite line as the references. Colored (`color="primary"`)
+// separators still win via Quasar's !important bg-* utility.
+.q-separator { background-color: var(--ds-color-border); }
+
+// Inputs (outlined): consistent radius with the rest of the system.
+.q-field--outlined .q-field__control {
+  border-radius: var(--ds-radius-md);
+}
+
+// Field affix icons: one consistent size across every field. Quasar defaults
+// these to 24px, which makes heavier glyphs (e.g. the password `visibility`
+// eye) read larger than lighter ones (calendar/clock). 20px normalizes them.
+// Scoped to direct affix children so icons inside affix buttons keep their size.
+.q-field__prepend > .q-icon,
+.q-field__append > .q-icon {
+  font-size: 20px;
+}
+
+// Checkbox: 4px inner square so QCheckbox matches the DsCheckboxTree boxes
+// (both 4px radius, brand checked fill, white check), one checkbox look.
+.q-checkbox__bg {
+  border-radius: var(--ds-radius-sm);
+}
+
+// Rating: no drop shadow on the icons, and default to the brand color
+// (Quasar ships a text-shadow + amber grade color).
+.q-rating__icon {
+  text-shadow: none;
+}
+.q-rating {
+  color: var(--q-primary);
+}
+
+// Alerts (QBanner): smaller, modern leading icon. Quasar defaults the
+// avatar-slot icon to 40px; bring it to 24px.
+.q-banner__avatar > .q-icon {
+  font-size: 24px;
+}
+// Vertically center the leading icon with the message (Quasar top-aligns
+// the avatar column by default).
+.q-banner__avatar {
+  align-self: center;
+}
+// 8px gap between the message and the action buttons when they stack below
+// (e.g. Banner with "Dismiss" / "Learn more").
+.q-banner__actions.col-all {
+  padding-top: 8px;
+}
+.q-banner__actions.col-all .q-btn-item {
+  margin-top: 0;
+}
+
+// Chips: medium (500) label + fixed 20px icons (leading, trailing, remove).
+// Quasar defaults chip text to 400 and icons to 1.5em (1.25em dense); we
+// lock the weight to medium and icons to 20px for consistency.
+.q-chip {
+  font-weight: var(--ds-font-weight-medium); // 500
+  // ~2px more padding all around: taller (2px top+bottom via height) and
+  // wider (2px each side). Quasar's fixed height caps vertical padding,
+  // so we grow the height too.
+  height: calc(2em + 4px);
+  padding-left: 0.9em;                 // 2px tighter on the left so it hugs content
+  padding-right: calc(0.9em + 2px);
+}
+.q-chip--dense {
+  height: calc(1.5em + 4px);
+}
+.q-chip__icon {
+  font-size: 20px;
+}
+// +2px gap between chip text and its icons (leading, trailing, remove).
+.q-chip__icon--left {
+  margin-right: calc(0.2em + 2px);
+}
+.q-chip__icon--right {
+  margin-left: calc(0.2em + 2px);
+}
+.q-chip__icon--remove {
+  margin-left: calc(0.1em + 2px);
+}
+
+/* ------------------------------------------------------------------ *
+ * Design-system Toast — Quasar Notify, styled to DS tokens.
+ * Apply via: $q.notify({ classes: 'ds-toast ds-toast--success', ... })
+ * Variants map to Quasar's semantic types but use our palette + radius.
+ * ------------------------------------------------------------------ */
+.ds-toast {
+  /* NB: do NOT set position here — Quasar's leave transition sets the
+     notification to position:absolute, and an override (same specificity,
+     loaded later) breaks the exit animation (it jumps sideways). */
+  border-radius: var(--ds-radius-md);
+  padding: 12px 16px;
+  min-height: 0;
+  font-weight: 600;
+  border: 1px solid var(--ds-color-border);
+  box-shadow: var(--ds-shadow-3, 0 8px 24px rgba(0, 0, 0, 0.18));
+}
+/* Progress bar flush along the bottom edge of the box. It lives inside
+   `.q-notification__wrapper`, which sits inside the `.ds-toast` padding (12/16) —
+   so offset by the negative padding to reach the box edges, and round the bottom
+   corners to tuck into the rounded box (no overflow clip, so the count badge
+   keeps its default outside-the-corner placement). Quasar defaults it to
+   z-index:-1 behind an opaque card — raise it above the bg. */
+.ds-toast .q-notification__progress {
+  top: auto;
+  bottom: -12px;
+  left: -16px;
+  right: -16px;
+  height: 3px;
+  z-index: 1;
+  background: currentColor;
+  opacity: 0.3;
+  border-radius: 0 0 var(--ds-radius-md) var(--ds-radius-md);
+}
+/* Force the accent color onto Quasar's message/caption/icon (Quasar defaults
+   notification text to white). */
+.ds-toast .q-notification__message,
+.ds-toast .q-notification__caption,
+.ds-toast .q-notification__icon,
+.ds-toast .q-icon { color: inherit !important; }
+.ds-toast .q-notification__message { font-weight: 600; font-size: 0.9375rem; }
+.ds-toast .q-notification__caption { opacity: 0.85; }
+.ds-toast--default { background: var(--ds-color-surface) !important; border-color: var(--ds-color-border); color: var(--ds-color-text) !important; }
+.ds-toast--success { background: var(--ds-color-background-success) !important; border-color: var(--ds-color-background-success-bold); color: var(--ds-color-text-success) !important; }
+.ds-toast--info    { background: var(--ds-color-background-info) !important; border-color: var(--ds-color-background-info-bold); color: var(--ds-color-text-info) !important; }
+.ds-toast--warning { background: var(--ds-color-background-warning) !important; border-color: var(--ds-color-background-warning-bold); color: var(--ds-color-text-warning) !important; }
+.ds-toast--error   { background: var(--ds-color-background-danger) !important; border-color: var(--ds-color-background-danger-bold); color: var(--ds-color-text-danger) !important; }
+
+/* ------------------------------------------------------------------ *
+ * DS Button color treatments — apply on a QBtn (`unelevated no-caps`); they set
+ * color only, so the button keeps its normal size:
+ *   <q-btn unelevated no-caps class="ds-btn--secondary" label="Secondary" />
+ *   <q-btn unelevated no-caps class="ds-btn--danger"    label="Delete" />
+ * ------------------------------------------------------------------ */
+.ds-btn--primary { background: var(--ds-color-background-brand-bold) !important; color: #fff !important; }
+.ds-btn--primary:hover { background: var(--ds-palette-azure-700) !important; }
+.ds-btn--secondary { background: var(--ds-palette-graphite-100) !important; color: var(--ds-color-text) !important; }
+.ds-btn--secondary:hover { background: var(--ds-palette-graphite-200) !important; }
+.ds-btn--danger { background: var(--ds-color-background-danger-bold) !important; color: #fff !important; }
+.ds-btn--danger:hover { filter: brightness(1.08); }
+
+/* ------------------------------------------------------------------ *
+ * DS Data Table (EventPipe) — apply `class="ds-table"` on a QTable to get the
+ * brand-blue header, zebra rows, and rounded outline from the references.
+ * ------------------------------------------------------------------ */
+.ds-table.q-table__container {
+  border-radius: var(--ds-radius-lg);
+  border: 1px solid var(--ds-color-border);
+  box-shadow: none;
+  overflow: hidden;
+}
+.ds-table thead tr { background: var(--ds-color-background-brand-bold); }
+.ds-table thead th {
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  border-color: color-mix(in srgb, #fff 25%, transparent);
+}
+/* White selection checkbox in the blue header: white box, primary-blue check/dash. */
+.ds-table thead .q-checkbox__inner { color: #fff; }
+.ds-table thead .q-checkbox__bg { border-color: #fff; }
+.ds-table thead .q-checkbox__inner--truthy .q-checkbox__bg,
+.ds-table thead .q-checkbox__inner--indet .q-checkbox__bg { background: #fff; }
+.ds-table thead .q-checkbox__svg,
+.ds-table thead .q-checkbox__truthy,
+.ds-table thead .q-checkbox__indet { color: var(--ds-color-background-brand-bold); }
+
+.ds-table tbody td { font-size: 0.9375rem; color: var(--ds-color-text); }
+/* Neutral white / light-grey zebra rows (matches reference). */
+.ds-table tbody tr:nth-child(even) { background: var(--ds-color-surface-sunken); }
+/* Selection is shown by the checkbox only — keep the row's zebra color. */
+.ds-table tbody tr.selected { background: var(--ds-color-surface); }
+.ds-table tbody tr.selected:nth-child(even) { background: var(--ds-color-surface-sunken); }
+.ds-table tbody tr:hover { background: var(--ds-color-background-brand-subtlest); }
+
+/* Muted header variant — neutral slate header instead of brand blue. Apply
+   `class="ds-table ds-table--muted"` (used for secondary/nested tables). */
+.ds-table--muted thead tr { background: var(--ds-palette-graphite-600); }
+.ds-table--muted thead .q-checkbox__inner--truthy .q-checkbox__bg,
+.ds-table--muted thead .q-checkbox__inner--indet .q-checkbox__bg { background: #fff; }
+.ds-table--muted thead .q-checkbox__svg,
+.ds-table--muted thead .q-checkbox__truthy,
+.ds-table--muted thead .q-checkbox__indet { color: var(--ds-palette-graphite-600); }
+
+/* ------------------------------------------------------------------ *
+ * Account / auth screens (Log in, Sign up, Forgot password, Verification).
+ * A centered card on the app canvas — shared by the Account stories.
+ * ------------------------------------------------------------------ */
+.ep-auth {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background: var(--ds-color-surface-canvas);
+}
+.ep-auth__card {
+  width: 100%;
+  max-width: 400px;
+  padding: 36px 32px;
+  background: var(--ds-color-surface);
+  border: 1px solid var(--ds-color-border);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-2);
+}
+.ep-auth__logo { height: 30px; width: auto; display: block; margin-bottom: 24px; }
+.ep-auth__title { margin: 0 0 6px; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; color: var(--ds-color-text); }
+.ep-auth__sub { margin: 0 0 24px; font-size: 0.9375rem; color: var(--ds-color-text-subtle); }
+.ep-auth__or { display: flex; align-items: center; gap: 12px; margin: 16px 0; color: var(--ds-color-text-subtlest); font-size: 0.8125rem; }
+.ep-auth__or::before, .ep-auth__or::after { content: ""; flex: 1; height: 1px; background: var(--ds-color-border); }
+.ep-auth__link { color: var(--ds-color-text-brand); font-weight: 700; font-size: 0.875rem; text-decoration: none; }
+.ep-auth__link:hover { text-decoration: underline; }
+.ep-auth__foot { margin: 20px 0 0; text-align: center; font-size: 0.875rem; color: var(--ds-color-text-subtle); }
+.ep-auth__hint { margin: 0; font-size: 0.8125rem; color: var(--ds-color-text-subtle); }
+
+/* Split auth layout: navy brand panel + form. */
+.ep-authx { display: flex; min-height: 100vh; background: var(--ds-color-surface); }
+.ep-authx__brand {
+  flex: 1 1 50%;
+  background: #01113E;
+  color: #fff;
+  padding: 48px 56px;
+  display: flex;
+  flex-direction: column;
+}
+.ep-authx__brand-logo { height: 30px; width: auto; }
+.ep-authx__brand-body { margin-top: auto; padding-top: 48px; }
+.ep-authx__headline { margin: 0 0 16px; font-size: 2.25rem; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; max-width: 460px; }
+.ep-authx__subhead { margin: 0 0 28px; font-size: 1.0625rem; line-height: 1.55; color: rgba(255, 255, 255, 0.78); max-width: 440px; }
+.ep-authx__features { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.ep-authx__feature { display: flex; align-items: flex-start; gap: 10px; color: rgba(255, 255, 255, 0.9); font-size: 0.9375rem; }
+.ep-authx__feature .q-icon { color: #00ADB3; flex: none; margin-top: 1px; }
+.ep-authx__form { flex: 1 1 50%; display: flex; align-items: center; justify-content: center; padding: 40px 24px; }
+.ep-authx__form-inner { width: 100%; max-width: 400px; }
+@media (max-width: 900px) { .ep-authx__brand { display: none; } }
+
+/* Banner action links: underline on hover. */
+.ds-banner__link { text-decoration: none; }
+.ds-banner__link:hover { text-decoration: underline; }
+
+/* ------------------------------------------------------------------ *
+ * DS Dialog — spacious, rounded card with a primary/secondary action pair.
+ * Use as the QCard class inside a QDialog; buttons are normal-sized.
+ * ------------------------------------------------------------------ */
+.ds-dialog {
+  width: 92vw;
+  max-width: 460px;
+  padding: 32px;
+  border-radius: var(--ds-radius-md);
+  box-shadow: var(--ds-shadow-4, 0 24px 60px rgba(0, 0, 0, 0.25));
+}
+.ds-dialog__title { margin: 0 0 12px; font-size: 1.5rem; font-weight: 700; line-height: 1.2; color: var(--ds-color-text); }
+.ds-dialog__body { margin: 0 0 24px; font-size: 1rem; line-height: 1.5; color: var(--ds-color-text-subtle); }
+.ds-dialog__actions { display: flex; gap: 12px; }
+// Match the Button component's crisp corners (was pill) so dialog actions read
+// as the same component. Weight/height stay button-like.
+.ds-dialog__btn { flex: 1; min-height: 46px; border-radius: var(--ds-radius-button); font-weight: 700; font-size: 0.9375rem; }
+@media (max-width: 440px) { .ds-dialog { padding: 24px; } }
+
+/* Currency amount input group — a joined "$ ▾ | amount" control: ONE bordered,
+   rounded container (matching the fields) with the selector divided from the
+   amount by a hairline, so they read as a single field. */
+.ds-fee-group {
+  display: inline-flex; align-items: stretch;
+  height: 40px;
+  /* Match the standard outlined inputs: same border colors + radius + hover. */
+  border: 1px solid rgba(0, 0, 0, 0.24);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-surface);
+  overflow: hidden;
+  transition: border-color 0.36s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.ds-fee-group:hover { border-color: #000; }
+.ds-fee-group__cur { border-radius: 0; border-right: 1px solid rgba(0, 0, 0, 0.24); color: var(--ds-color-text); font-weight: 700; padding: 0 8px; min-width: 0; transition: border-color 0.36s cubic-bezier(0.4, 0, 0.2, 1); }
+.ds-fee-group:hover .ds-fee-group__cur { border-right-color: #000; }
+.ds-fee-group__cur .q-btn-dropdown__arrow { margin-left: 1px; }
+.ds-fee-group__cur .q-btn-dropdown__arrow, .ds-fee-group__cur .q-icon { font-size: 18px; }
+.ds-fee-group__amt { width: 96px; border: 0; outline: 0; background: transparent; padding: 0 12px; font: inherit; font-size: 0.875rem; color: var(--ds-color-text); }
+
+/* Attach/upload placeholder fields are readonly but should read as normal SOLID
+   fields — Quasar draws readonly outlined fields with a dashed border by default. */
+.ds-attach.q-field--outlined.q-field--readonly .q-field__control:before { border-style: solid; }
+
+/* REQ-112 expandable-section (accordion) header — blue + bold, section-title size. */
+.req112-acc__hdr { color: var(--ds-color-text-brand); font-weight: 700; font-size: 1.0625rem; }
+
+/* Group Block Reminder Controls (REQ-192·43·44) — Edit Event section
+   accordion header, the Email Settings row anatomy, and the sticky unsaved-
+   changes bar from the capture. Scoped to this design request so tuning it
+   cannot move the other folders. */
+.gbr-acc__hdr { color: var(--ds-color-text-brand); font-weight: 500; font-size: 1.125rem; padding: 14px 22px; }
+.gbr-em__label { display: inline-flex; align-items: center; gap: 4px; font-size: 0.8125rem; color: var(--ds-color-text-subtle); margin-bottom: 6px; }
+.gbr-em__info { color: var(--ds-color-icon-subtle); cursor: help; }
+.gbr-em__caption { font-size: 0.75rem; color: var(--ds-color-text-subtle); margin-top: 4px; }
+.gbr-concept__h {
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--ds-color-text-subtle); margin-bottom: 12px;
+}
+.gbr-toast {
+  position: sticky; top: 12px; z-index: 5; width: fit-content; margin: 0 auto 14px;
+  background: var(--ds-color-background-success-bold, #21ba45); color: #fff; font-weight: 600;
+  padding: 10px 22px; border-radius: var(--ds-radius-md); box-shadow: var(--ds-shadow-card);
+}
+.gbr-fade-enter-active, .gbr-fade-leave-active { transition: opacity var(--ds-duration-fast, 150ms) ease; }
+.gbr-fade-enter-from, .gbr-fade-leave-to { opacity: 0; }
+.gbr-savebar {
+  position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 10px;
+  background: var(--ds-color-text); color: #fff;
+  padding: 8px 10px 8px 18px; border-radius: var(--ds-radius-md);
+  box-shadow: var(--ds-shadow-card); font-size: 0.875rem; z-index: 3;
+}
+
+/* Multiple Secondary Fees (REQ-141/142) — the Edit Contracted Event section
+   accordion header. Same shape as the REQ-112 one, kept separate so tuning one
+   design request can't move the other. */
+.msf-acc__hdr { color: var(--ds-color-text-brand); font-weight: 500; font-size: 1.125rem; padding: 16px 24px; }
+
+/* REQ-112 delete toast — a white "card" notification with a red left accent + shadow
+   so a deletion reads as its own event. Headline (message) + subheadline (caption). */
+.ds-delete-toast {
+  min-width: 340px;
+  border-left: 4px solid var(--ds-color-text-danger);
+  border-radius: var(--ds-radius-md);
+  box-shadow: var(--ds-shadow-card);
+}
+.ds-delete-toast .q-notification__message { font-weight: 700; }
+.ds-delete-toast .q-notification__caption { color: var(--ds-color-text-subtle); opacity: 1; }
+
+/* Floating DsNotification stack transition — slide up from the bottom + fade on
+   enter; slide back down + fade on leave; remaining items ease into place. */
+.dsn-toast-enter-active,
+.dsn-toast-leave-active { transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+.dsn-toast-enter-from { opacity: 0; transform: translateY(24px); }
+.dsn-toast-leave-to { opacity: 0; transform: translateY(24px); }
+.dsn-toast-leave-active { position: absolute; width: 100%; }
+.dsn-toast-move { transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+
+// Chip tabs. Every tab row and toggle is a rounded chip, in both products and in
+// Banner Lab (decided 2026-11-25). Put it on QTabs together with no-caps,
+// inline-label and indicator-color="transparent":
+//   <q-tabs class="ds-tabs--chip" no-caps inline-label indicator-color="transparent" …>
+// Each product's own selected and brand tokens color the active chip.
+.ds-tabs--chip {
+  // The row clips its overflow, so it gets 4px of room for the focus ring,
+  // and a matching negative margin keeps the chips aligned with the page.
+  margin: -4px;
+  .q-tabs__content { gap: 8px; padding: 4px; }
+  .q-tab {
+    min-height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--ds-color-border-bold);
+    border-radius: var(--ds-radius-pill);
+    background: var(--ds-color-surface);
+    color: var(--ds-color-text-subtle);
+  }
+  .q-tab__label { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
+  .q-tab__icon { font-size: 18px; width: 18px; height: 18px; }
+  .q-tab--active {
+    background: var(--ds-color-background-selected);
+    border-color: var(--ds-color-border-brand);
+    color: var(--ds-color-text);
+    .q-tab__label { font-weight: 700; }
+    .q-tab__icon { color: var(--ds-color-text-brand); }
+  }
+  .q-tab__indicator { display: none; }
+  .q-focus-helper { border-radius: inherit; }
+  .q-tab:focus-visible { outline: 2px solid var(--ds-color-border-brand); outline-offset: 2px; }
+}

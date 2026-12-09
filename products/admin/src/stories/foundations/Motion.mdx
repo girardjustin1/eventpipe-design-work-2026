@@ -1,0 +1,46 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import * as Stories_ from './Motion.stories.js'
+import { Go } from '../start-here/_blocks'
+import { Band, Ramp, Role, TokenValue, TypeRow, MotionDemo } from './_specimens'
+import art from '../start-here/patterns/tile-arcs.svg'
+
+export const DURATIONS = [
+  { token: '--ds-duration-instant', label: 'Instant', use: 'Press and toggle feedback, not used yet' },
+  { token: '--ds-duration-fast', label: 'Fast', use: 'Hover and focus changes' },
+  { token: '--ds-duration-base', label: 'Base', use: 'The digit pop in the code inputs' },
+  { token: '--ds-duration-slow', label: 'Slow', use: 'Large surfaces such as a side panel or full-screen modal, not used yet' },
+]
+export const EASINGS = [
+  { token: '--ds-ease-standard', label: 'Standard', use: 'Most transitions' },
+  { token: '--ds-ease-emphasized', label: 'Emphasized', use: 'The code input digits, with a slight overshoot' },
+  { token: '--ds-ease-decelerate', label: 'Decelerate', use: 'Things entering the screen, not used yet' },
+  { token: '--ds-ease-accelerate', label: 'Accelerate', use: 'Things leaving the screen, not used yet' },
+]
+
+<Meta of={Stories_} />
+
+<Unstyled>
+<div className="sh">
+
+<Band art={art} title="Motion">Four durations and four easing curves. Most component transitions pair the fast duration with the standard curve.</Band>
+
+<div className="sh-section">
+  <h2 className="sh-h2">Durations</h2>
+  <p className="sh-sub">Press Play. Each dot crosses its track in that token's time.</p>
+  <MotionDemo kind="duration" rows={DURATIONS} />
+</div>
+
+<div className="sh-section">
+  <h2 className="sh-h2">Easing</h2>
+  <p className="sh-sub">The same distance and time, with each curve. Slowed down here so the difference shows.</p>
+  <MotionDemo kind="easing" rows={EASINGS} />
+  <p className="fd-note">Quasar overlays take named transitions, such as <code>transition-show="jump-up"</code>. The dots on this page stop animating when the system asks for reduced motion.</p>
+</div>
+
+<div className="fd-foot">
+  <Go to="design-system-foundations-overview--docs" className="sh-link">All foundations</Go>
+  <Go to="design-system-foundations-overview--docs" className="sh-link">Back to the overview</Go>
+</div>
+
+</div>
+</Unstyled>

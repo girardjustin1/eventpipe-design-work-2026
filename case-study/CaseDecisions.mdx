@@ -1,0 +1,131 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import deleteA from './shots/admin-delete-a.jpg'
+import deleteB from './shots/admin-delete-b.jpg'
+import deleteC from './shots/admin-delete-c.jpg'
+import deleteD from './shots/admin-delete-d.jpg'
+import adminFeesMax from './shots/admin-fees-max.jpg'
+import prestoFeeLimit from './shots/presto-fee-limit.jpg'
+import prestoTeamWidget from './shots/presto-team-widget.jpg'
+import prestoCheckout from './shots/presto-checkout.jpg'
+import prestoCheckoutGroup from './shots/presto-checkout-group.jpg'
+import { Page, PageHeader, Decision, ShotRow, Cta, NextUp, sb } from './ui'
+import { ADMIN, PRESTO } from './facts'
+
+<Meta title="Case study/Design decisions" />
+
+<Unstyled>
+<Page>
+  <PageHeader
+    eyebrow="Case study · 5 of 7"
+    title="Four decisions, and what was weighed."
+    lead="Each of these was a real choice between workable options. The options were built, compared in the same place, and one was chosen with product and engineering."
+  />
+
+  <Decision
+    n="1"
+    product="EventPipe Admin · Single-Team Add and Delete"
+    title="Where a destructive action lives."
+    question="Deleting a team is rare and removes it from the event. Housing staff needed to be able to do it for one team, from the team's own page. Where on that page should it go?"
+    options={[
+      <><b>A.</b> A button in the page header.</>,
+      <><b>B.</b> Beside Save Changes.</>,
+      <><b>C.</b> In the header's more-actions menu.</>,
+      <><b>D.</b> A section at the bottom of the page.</>,
+    ]}
+    chosen="C: the more-actions menu."
+    why="Delete should be possible but never tempting. In the menu it is one click from view, away from Save, and the confirmation that follows has Cancel as its default."
+    links={<>
+      <Cta href={sb('eventpipe-admin-design-requests-single-team-add-and-delete-overview--docs')}>The full request</Cta>
+      <Cta href={sb('eventpipe-admin-design-requests-single-team-add-and-delete-prototype--full-flow')}>The prototype</Cta>
+    </>}
+  >
+    <ShotRow
+      strip
+      columns={2}
+      shots={[
+        { src: deleteA, alt: 'Option A: a red Delete Team button in the header', label: 'A · Header button', note: 'Always visible. Too easy to reach.', href: sb('eventpipe-admin-design-requests-single-team-add-and-delete-components-delete-team-placement--option-a') },
+        { src: deleteB, alt: 'Option B: a delete button beside Cancel and Save Changes', label: 'B · Beside Save Changes', note: 'Sits next to the most-used button on the page.', href: sb('eventpipe-admin-design-requests-single-team-add-and-delete-components-delete-team-placement--option-b') },
+        { src: deleteC, alt: 'Option C: a more-actions button in the header', label: 'C · More-actions menu', note: 'Chosen. Out of the way until it is wanted.', href: sb('eventpipe-admin-design-requests-single-team-add-and-delete-components-delete-team-placement--option-c') },
+        { src: deleteD, alt: 'Option D: a Delete Team section at the bottom of the page', label: 'D · Bottom section', note: 'Explains itself, but is a long scroll from the header.', href: sb('eventpipe-admin-design-requests-single-team-add-and-delete-components-delete-team-placement--option-d') },
+      ]}
+    />
+  </Decision>
+
+  <Decision
+    n="2"
+    product="Both products · Secondary and custom fees"
+    title="A limit the admin sets is a total the guest reads."
+    question="An event can add its own fees on top of the room rate. How does a housing manager set them up, and what does the guest see at checkout?"
+    options={[
+      <>An "Add fee" control that repeats as often as needed.</>,
+      <>A fixed number of fee slots, each with its own place.</>,
+    ]}
+    chosen={`Fixed fee slots, up to ${PRESTO.feeLimit}.`}
+    why="Every fee has a known place, so it reads the same in the event settings, the hotel sync and the reservation summary. The guest side was designed to the same limit: the price details never grow past three fee lines."
+    links={<>
+      <Cta href={sb('eventpipe-admin-design-requests-multiple-secondary-fees-requirements-coverage--docs')}>Admin: Multiple Secondary Fees</Cta>
+      <Cta href={sb('presto-booking-design-requests-custom-fees-overview--docs')}>Presto: Custom Fees</Cta>
+    </>}
+  >
+    <ShotRow
+      columns={2}
+      shots={[
+        { src: adminFeesMax, alt: 'The event fees settings in the admin with all three secondary fees configured', label: 'Admin: all three fees configured', note: 'The most an event can have.', href: sb('eventpipe-admin-design-requests-multiple-secondary-fees-screens-01-·-event-fees--three-fees') },
+        { src: prestoFeeLimit, alt: 'The Presto price details with three fee lines', label: 'Presto: the same three, as the guest sees them', note: 'Designed as an edge case, at the limit.', href: sb('presto-booking-edge-cases-hotel-details-fee-limit-price-details--three-fees') },
+      ]}
+    />
+  </Decision>
+
+  <Decision
+    n="3"
+    product="Both products · Team Name Qualifiers"
+    title="One way to say which team you are with."
+    question="A guest travelling with a team has to say which one, and two teams can share a name. Where is the team captured, and how does it stay the same from search to confirmation?"
+    options={[
+      <>A different control in each booking mode.</>,
+      <>A team name typed as free text.</>,
+      <>One searchable list, with age division and gender to tell teams apart.</>,
+    ]}
+    chosen="One shared, searchable team list in both booking modes."
+    why={`A guest who cannot find their team can add it with its age division and gender, or say they are not with a team. The admin side got the matching settings. It took ${PRESTO.teamNameRounds} rounds of feedback across ${PRESTO.teamNameTickets} tickets, and was approved.`}
+    links={<>
+      <Cta href={sb('presto-booking-design-requests-team-name-qualifiers-overview--docs')}>Presto: Team Name Qualifiers</Cta>
+      <Cta href={sb('eventpipe-admin-design-requests-team-name-qualifiers-screens-registration-settings--docs')}>Admin: Registration Settings</Cta>
+    </>}
+  >
+    <ShotRow
+      columns={1}
+      shots={[
+        { src: prestoTeamWidget, alt: 'The Presto booking widget with a registered team name field', label: 'The booking widget, with a team to pick', note: 'The same list appears again at checkout.', href: sb('presto-booking-team-name-qualifiers-book-reservation-booking-widget--single-team') },
+      ]}
+    />
+  </Decision>
+
+  <Decision
+    n="4"
+    product="Presto · Checkout"
+    title="One checkout that changes with the booking mode."
+    question="A single stay is paid for at checkout. A group block is only held: the organizer pays nothing, and attendees pay later. Should those be one checkout or two?"
+    options={[
+      <>Separate checkouts for each mode.</>,
+      <>One checkout whose steps change with the mode.</>,
+    ]}
+    chosen="One checkout, with steps that follow the mode."
+    why="Book Reservation asks for contact details, payment, then a review. Group Block asks for the order, the contact and group, then a review, with no payment step and no totals. The parts are shared, so a fix to one reaches both."
+    links={<>
+      <Cta href={sb('presto-booking-start-here-booking-modes--docs')}>Booking modes</Cta>
+      <Cta href={sb('presto-booking-user-journey-04-·-checkout-overview--docs')}>Checkout overview</Cta>
+    </>}
+  >
+    <ShotRow
+      columns={2}
+      shots={[
+        { src: prestoCheckout, alt: 'Checkout for a single reservation, with a payment step', label: 'Book Reservation', note: 'Contact, payment, review.', href: sb('presto-booking-checkout-experience-book-reservation--page') },
+        { src: prestoCheckoutGroup, alt: 'Checkout for a group block, with a teams block and no payment step', label: 'Group Block', note: 'Order, contact and group, review. Nothing is charged.', href: sb('presto-booking-checkout-experience-group-block--page') },
+      ]}
+    />
+  </Decision>
+
+  <NextUp href={sb('case-study-banner-lab--docs')} label="Next · 6 of 7" title="Banner Lab" />
+</Page>
+</Unstyled>

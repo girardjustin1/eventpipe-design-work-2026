@@ -1,0 +1,162 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { Go, Browser, Live } from './start-here/_blocks'
+import heroGlow from './start-here/patterns/hero-glow.jpg'
+import tileHex from './start-here/patterns/tile-hex.svg'
+import tileDots from './start-here/patterns/tile-dots.svg'
+import tileArcs from './start-here/patterns/tile-arcs.svg'
+import tileCubes from './start-here/patterns/tile-cubes.svg'
+import tilePipes from './start-here/patterns/tile-pipes.svg'
+import landing from './start-here/screens/step-01-landing.jpg'
+import browse from './start-here/screens/step-02-browse.jpg'
+import details from './start-here/screens/step-03-details.jpg'
+
+<Meta title="Start Here/Overview" />
+
+<div className="sh">
+
+<div className="sh-hero">
+  <div className="sh-hero__art" style={{ backgroundImage: `url("${heroGlow}")` }} />
+  <div className="sh-hero__text">
+    <div className="sh-eyebrow">Presto booking design system</div>
+    <h1 className="sh-h1">One library for every Presto booking page.</h1>
+    <p className="sh-lede">This Storybook holds the parts, pages and edge cases of Presto, the site where teams and families book hotel rooms for youth sports events. Designers, PMs and engineers review and agree on them here before anything is built.</p>
+    <div className="sh-chips">
+      <Live count="components" label="components" />
+      <Live count="steps" label="journey steps" />
+      <Live count="edge-cases" label="edge cases" />
+      <Live count="requests" label="design requests" />
+      <span className="sh-chip">Vue 3 + Quasar</span>
+    </div>
+    <div className="sh-actions">
+      <Go page="User Journey/Journey map" className="sh-btn sh-btn--primary">Walk the journey</Go>
+      <Go page="Design Requests/Overview" className="sh-btn sh-btn--ghost">See what's in review</Go>
+    </div>
+  </div>
+  <div className="hx hx--cascade"><div className="hx__canvas">
+    <Browser className="hx__w1" src={landing} alt="Step 01, the event Landing page, with the booking widget under the event name" />
+    <Browser className="hx__w2" src={browse} alt="Step 02, Browse Hotels, with filters, hotel cards and a map" />
+    <Browser className="hx__w3" src={details} alt="Step 03, Hotel Details, with the photo gallery and room choices" />
+  </div></div>
+  <p className="sh-hero__note">The first three steps of the journey: Landing, Browse Hotels and Hotel Details. All data is sample data.</p>
+</div>
+
+<div className="sh-section">
+  <h2 className="sh-h2" id="start-with-what-you-need">Start with what you need</h2>
+  <p className="sh-sub">Four ways in, depending on why you're here.</p>
+  <div className="sh-grid">
+    <div className="sh-card">
+      <div className="sh-eyebrow">Reviewing a design</div>
+      <h3 className="sh-card__title sh-noc">Design Requests</h3>
+      <p className="sh-card__text">Work tied to a Linear design ticket, newest first. Each request opens on an overview of what was asked and what was designed.</p>
+      <div className="sh-links"><Go page="Design Requests/Overview" className="sh-link">Open the requests</Go></div>
+    </div>
+    <div className="sh-card">
+      <div className="sh-eyebrow">Walking the flow</div>
+      <h3 className="sh-card__title sh-noc">User Journey</h3>
+      <p className="sh-card__text">The six steps a traveler moves through, from Landing to Manage Booking, in the order they see them.</p>
+      <div className="sh-links"><Go page="User Journey/Journey map" className="sh-link">Open the journey map</Go></div>
+    </div>
+    <div className="sh-card">
+      <div className="sh-eyebrow">Building it</div>
+      <h3 className="sh-card__title sh-noc">Run and check</h3>
+      <p className="sh-card__text">Commands and ports, the prototypes, where files live, the checks to run and how a deploy works.</p>
+      <div className="sh-links"><Go page="Start Here/Run and check" className="sh-link">Get the commands</Go></div>
+    </div>
+    <div className="sh-card">
+      <div className="sh-eyebrow">Testing the hard parts</div>
+      <h3 className="sh-card__title sh-noc">Edge Cases</h3>
+      <p className="sh-card__text">What a page does when something is empty, slow, wrong, full or out of time.</p>
+      <div className="sh-links"><Go page="Edge Cases/Overview" className="sh-link">Open the edge cases</Go></div>
+    </div>
+  </div>
+</div>
+
+<div className="sh-section">
+  <h2 className="sh-h2" id="whats-in-the-library">What's in the library</h2>
+  <p className="sh-sub">Seven areas plus Archive, in the sidebar's order. Each area has one rule that decides what goes in it.</p>
+  <div className="sh-grid">
+    <div className="sh-card sh-area">
+      <div className="sh-area__art" style={{ backgroundImage: `url("${tileHex}")`, height: 88 }} />
+      <div className="sh-area__body">
+        <div className="sh-eyebrow"><span className="sh-num">1</span></div>
+        <h3 className="sh-card__title sh-noc">Start Here</h3>
+        <p className="sh-card__text">Read this first if you are new, or if you need a command.</p>
+        <div className="sh-links"><Go page="Start Here/How to browse" className="sh-link">How to browse</Go></div>
+      </div>
+    </div>
+    <div className="sh-card sh-area">
+      <div className="sh-area__art" style={{ backgroundImage: `url("${tileDots}")`, height: 88 }} />
+      <div className="sh-area__body">
+        <div className="sh-eyebrow"><span className="sh-num">2</span></div>
+        <h3 className="sh-card__title sh-noc">Design System</h3>
+        <p className="sh-card__text">Reusable parts with no booking story of their own.</p>
+        <div className="sh-links"><Go to="foundations-colors--docs" className="sh-link">Foundations</Go></div>
+      </div>
+    </div>
+    <div className="sh-card sh-area">
+      <div className="sh-area__art" style={{ backgroundImage: `url("${tileArcs}")`, height: 88 }} />
+      <div className="sh-area__body">
+        <div className="sh-eyebrow"><span className="sh-num">3</span></div>
+        <h3 className="sh-card__title sh-noc">User Journey</h3>
+        <p className="sh-card__text">The pages a traveler sees, in the order they see them.</p>
+        <div className="sh-links"><Go page="User Journey/Journey map" className="sh-link">Journey map</Go></div>
+      </div>
+    </div>
+    <div className="sh-card sh-area">
+      <div className="sh-area__art" style={{ backgroundImage: `url("${tileCubes}")`, height: 88 }} />
+      <div className="sh-area__body">
+        <div className="sh-eyebrow"><span className="sh-num">4</span></div>
+        <h3 className="sh-card__title sh-noc">Edge Cases</h3>
+        <p className="sh-card__text">What a page does when something is empty, slow, wrong, full or out of time.</p>
+        <div className="sh-links"><Go page="Edge Cases/Overview" className="sh-link">Overview</Go></div>
+      </div>
+    </div>
+    <div className="sh-card sh-area">
+      <div className="sh-area__art" style={{ backgroundImage: `url("${tilePipes}")`, height: 88 }} />
+      <div className="sh-area__body">
+        <div className="sh-eyebrow"><span className="sh-num">5</span></div>
+        <h3 className="sh-card__title sh-noc">Design Requests</h3>
+        <p className="sh-card__text">Work tied to a Linear design ticket, newest first.</p>
+        <div className="sh-links"><Go page="Design Requests/Overview" className="sh-link">Overview</Go></div>
+      </div>
+    </div>
+    <div className="sh-card sh-area">
+      <div className="sh-area__art" style={{ backgroundImage: `url("${tileDots}")`, height: 88 }} />
+      <div className="sh-area__body">
+        <div className="sh-eyebrow"><span className="sh-num">6</span></div>
+        <h3 className="sh-card__title sh-noc">Eventpipe Labs</h3>
+        <p className="sh-card__text">Ideas we are trying out. A concept until it becomes a request.</p>
+        <div className="sh-links"><Go page="Eventpipe Labs/Overview" className="sh-link">Overview</Go></div>
+      </div>
+    </div>
+    <div className="sh-card sh-area sh-card--flat">
+      <div className="sh-area__art" style={{ backgroundImage: `url("${tileArcs}")`, height: 88, opacity: 0.5 }} />
+      <div className="sh-area__body">
+        <div className="sh-eyebrow">Plus</div>
+        <h3 className="sh-card__title sh-noc">Archive</h3>
+        <p className="sh-card__text">Replaced work, kept so old links still open.</p>
+        <div className="sh-links"><Go page="Archive/Overview" className="sh-link">Overview</Go></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div className="sh-section">
+  <h2 className="sh-h2" id="the-three-booking-modes">The three booking modes</h2>
+  <p className="sh-sub">Most pages come in more than one booking mode: Book Reservation, Group Block and Multiple Reservations. Group Block holds rooms for a team and charges nothing at checkout, while the other two take a credit card.</p>
+  <div className="sh-links"><Go page="Start Here/Booking modes" className="sh-link">Learn the booking modes</Go></div>
+</div>
+
+<div className="sh-section">
+  <h2 className="sh-h2" id="prototypes">Prototypes</h2>
+  <p className="sh-sub">Clickable apps built from the real library parts. Each one runs on your machine and is live on GitHub Pages.</p>
+  <ul className="sh-list">
+    <li><strong>Booking journey</strong>: all three booking modes, end to end, at desktop width.</li>
+    <li><strong>Mobile</strong>: the same journey in a phone frame.</li>
+    <li><strong>Custom Fees</strong>: a copy of the journey for the Custom Fees request.</li>
+    <li><strong>Team Name Qualifiers</strong>: the journey with team names and qualifiers.</li>
+  </ul>
+  <div className="sh-links"><Go page="Start Here/Run and check" className="sh-link">Commands, ports and live links</Go></div>
+</div>
+
+</div>

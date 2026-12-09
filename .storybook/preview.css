@@ -1,0 +1,5 @@
+/* Shared docs-page styles. Not scoped to a product. */
+
+/* The admin's own Storybook had no "On this page" panel and its pages were
+   not written for one, so it stays off there. */
+html[data-ds="admin"] .sbdocs-toc--custom { display: none; }

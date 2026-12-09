@@ -1,0 +1,64 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import prestoLandingM from './shots/presto-landing-phone.png'
+import prestoBrowseM from './shots/presto-browse-phone.png'
+import prestoDetailsM from './shots/presto-details-phone.png'
+import prestoCheckoutM from './shots/presto-checkout-phone.png'
+import { Page, PageHeader, Section, Columns, ShotRow, Stats, Note, Cta, CtaRow, Count, sb } from './ui'
+import { PRESTO, ADMIN, WORK } from './facts'
+
+<Meta title="Start here/In 60 seconds" />
+
+<Unstyled>
+<Page>
+  <PageHeader
+    eyebrow="Start here · The short version"
+    title="EventPipe in 60 seconds."
+    lead="One page, four points. Each one is said in full elsewhere in this library, and links to it."
+  />
+
+  <Section>
+    <Columns
+      columns={2}
+      items={[
+        { label: '1 · The problem', title: 'One booking, two very different users', body: <>A guest books a hotel room for a tournament once, on a phone. A housing manager runs hundreds of those bookings across dozens of hotels, every day. Both use EventPipe. <Cta href={sb('case-study-the-problem--docs')}>The problem</Cta></> },
+        { label: '2 · What I designed', title: 'The booking site and the back office', body: <>Presto, the guest booking site: {PRESTO.steps} steps in {PRESTO.modes} booking modes. EventPipe Admin: {ADMIN.pages} pages and {ADMIN.requests} design requests on one component system. And Banner Lab, a tool for making an event's logo and banners. <Cta href={sb('case-study-two-products-one-platform--docs')}>Two products, one platform</Cta></> },
+        { label: '3 · How I decided', title: 'Every option built, then compared', body: <>Each request was designed as working screens in the real component system. Where there was a choice, the options sat side by side with their trade-offs written down. <Cta href={sb('case-study-design-decisions--docs')}>Design decisions</Cta></> },
+        { label: '4 · What happened', title: 'Approved designs, shipped features', body: <>Reminder controls and team communications went to production. Team names and custom fees were approved, and the secondary fees design was completed. <Cta href={sb('case-study-results-learnings--docs')}>Results and learnings</Cta></> },
+      ]}
+    />
+  </Section>
+
+  <Section eyebrow="The guest side" title="Find a hotel, pick a room, check out.">
+    <ShotRow
+      shots={[
+        { phone: true, src: prestoLandingM, alt: 'The event landing page with a booking widget', label: 'Land', note: 'The event, its dates and a search', href: sb('presto-booking-landing-page-mobile--landing-page') },
+        { phone: true, src: prestoBrowseM, alt: 'The hotel list with price, distance and availability', label: 'Browse', note: 'Hotels by distance from the venue', href: sb('presto-booking-browse-hotels-mobile--hotel-list-page') },
+        { phone: true, src: prestoDetailsM, alt: 'A hotel page with photos, badges and amenities', label: 'Choose', note: 'Rooms, rates and policies', href: sb('presto-booking-hotel-details-mobile--hotel-detail-page') },
+        { phone: true, src: prestoCheckoutM, alt: 'The checkout with a timer showing how long the rate is held', label: 'Check out', note: 'A held rate and a clear total', href: sb('presto-booking-checkout-experience-mobile--checkout') },
+      ]}
+    />
+  </Section>
+
+  <Section eyebrow="By the numbers" title="What is in this library.">
+    <Stats
+      stats={[
+        { value: <Count of="stories" />, label: 'stories', note: 'Each one a real screen or component in one exact state' },
+        { value: <Count of="components" />, label: 'components', note: 'Across the two design systems' },
+        { value: WORK.pullRequests, label: 'merged pull requests', note: `Across both products in ${WORK.year}` },
+        { value: `${PRESTO.steps} × ${PRESTO.modes}`, label: 'steps by booking modes', note: 'The guest journey, covered in each mode' },
+      ]}
+      caption="Stories and components are counted from this library as the page loads. Pull requests are counted from the two source repositories."
+    />
+  </Section>
+
+  <Note title="My part">
+    <p>Product design for both products: the design systems, the screens, the prototypes and the handover. Product managers wrote the requirements and engineers built the shipped features. Claude Code wrote the prototype code with me.</p>
+  </Note>
+
+  <CtaRow>
+    <Cta href={sb('case-study-the-problem--docs')} kind="primary">Read the case study</Cta>
+    <Cta href={sb('presto-booking-user-journey-journey-map--docs')} kind="secondary">Open the booking journey</Cta>
+    <Cta href={PRESTO.prototype} kind="secondary">Try the booking prototype</Cta>
+  </CtaRow>
+</Page>
+</Unstyled>

@@ -1,0 +1,41 @@
+{
+  "name": "eventpipe-design-work-2026",
+  "version": "0.1.0",
+  "private": true,
+  "description": "EventPipe case study: the Presto guest booking site and the EventPipe admin platform, in one Storybook.",
+  "type": "module",
+  "packageManager": "pnpm@9.1.0",
+  "scripts": {
+    "storybook": "storybook dev -p 6300",
+    "prototype": "vite --config products/presto/prototype/vite.config.js",
+    "build-prototype": "vite build --config products/presto/prototype/vite.config.js",
+    "build-storybook": "storybook build -o storybook-static",
+    "build": "pnpm build-prototype && pnpm build-storybook",
+    "test:stories": "node scripts/smoke-stories.mjs"
+  },
+  "dependencies": {
+    "@googlemaps/markerclusterer": "^2.6.2",
+    "@quasar/extras": "1.18.0",
+    "chart.js": "4.5.1",
+    "quasar": "2.19.3",
+    "vue": "3.5.35"
+  },
+  "devDependencies": {
+    "@quasar/vite-plugin": "^1.9.0",
+    "@storybook/addon-a11y": "^11.0.3",
+    "@storybook/addon-docs": "^11.0.3",
+    "@storybook/addon-themes": "^11.0.3",
+    "@storybook/vue3-vite": "^11.0.3",
+    "@unovis/ts": "1.7.0",
+    "@unovis/vue": "1.7.0",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "playwright": "^1.63.0",
+    "postcss": "^8.5.0",
+    "remark-gfm": "^4.0.1",
+    "sass-embedded": "^1.83.0",
+    "shaders": "^3.2.474",
+    "storybook": "^11.0.3",
+    "typescript": "^6.0.0",
+    "vite": "^6.3.0"
+  }
+}

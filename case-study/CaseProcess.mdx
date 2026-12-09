@@ -1,0 +1,84 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import adminTeamEdit from './shots/admin-team-edit.jpg'
+import prestoCheckoutGroup from './shots/presto-checkout-group.jpg'
+import { Page, PageHeader, Section, Split, Steps, Columns, Stats, Cta, NextUp, Count, sb } from './ui'
+import { WORK, ADMIN, PRESTO } from './facts'
+
+<Meta title="Case study/Process" />
+
+<Unstyled>
+<Page>
+  <PageHeader
+    eyebrow="Case study · 4 of 7"
+    title="Designs you can click."
+    lead="Every design in this library is working code in the product's own components. That changed what a review was, and what a handover was."
+  />
+
+  <Section eyebrow="One request" title="From a ticket to an approved design.">
+    <Steps
+      steps={[
+        { title: 'Read the requirements', body: 'Each request starts from the product manager\'s tickets. A coverage page lists every requirement and the screen that answers it.' },
+        { title: 'Build the screens', body: 'The affected pages are built from the component system, with the real columns, labels and rules of the production app.' },
+        { title: 'Design every state', body: 'Empty, filled, invalid, over the limit, out of time. Each state is its own story with its own link.' },
+        { title: 'Show the options', body: 'Where there is more than one reasonable answer, each is built and named, with what it costs and what it gains.' },
+        { title: 'Review a link', body: 'Product and engineering open the story from the ticket. Feedback arrives against a real screen, and the next round replaces it.' },
+      ]}
+    />
+  </Section>
+
+  <Split
+    eyebrow="In the admin"
+    title="A request is a folder: overview, screens, components, prototype."
+    shot={{ src: adminTeamEdit, alt: 'Team Edit in the admin with a row of tabs and a more-actions menu in the header', href: sb('eventpipe-admin-design-requests-single-team-add-and-delete-prototype--full-flow') }}
+  >
+    <p>Single-Team Add and Delete is the clearest example. Its folder holds:</p>
+    <ul>
+      <li><b>An overview</b> that maps each ticket to the step and the component that answers it.</li>
+      <li><b>Five screens</b>, each in the states the tickets describe.</li>
+      <li><b>Nine components</b> made for the request.</li>
+      <li><b>A prototype</b> that runs the whole flow, with a switch between the {ADMIN.deleteOptions} options for where Delete lives.</li>
+    </ul>
+    <p><Cta href={sb('eventpipe-admin-design-requests-single-team-add-and-delete-overview--docs')}>Open the request</Cta></p>
+  </Split>
+
+  <Split
+    flip
+    eyebrow="In Presto"
+    title="A journey step is a page in each booking mode."
+    shot={{ src: prestoCheckoutGroup, alt: 'The Presto checkout for a group block, with a teams block and no payment step', href: sb('presto-booking-checkout-experience-group-block--page') }}
+  >
+    <p>Every step of the booking journey has the same set of pages:</p>
+    <ul>
+      <li><b>An overview</b> of what the step is for.</li>
+      <li><b>The page in each booking mode</b>, because the mode changes what the guest is asked.</li>
+      <li><b>The page on a phone.</b></li>
+      <li><b>The parts</b> it is built from, each with its own states.</li>
+    </ul>
+    <p>What happens when a step goes wrong has its own section: <Count of="edgeCases" /> edge-case stories. <Cta href={sb('presto-booking-edge-cases-overview--docs')}>Edge cases</Cta></p>
+  </Split>
+
+  <Section eyebrow="Keeping it honest" title="Checks that run on every change." tone="wash">
+    <Columns
+      columns={3}
+      items={[
+        { label: 'Rendering', title: 'Every story is opened', body: 'A script opens each story in a browser and fails on a blank screen or a console error. A typo in a template cannot reach a reviewer.' },
+        { label: 'Accessibility', title: 'Checked against WCAG 2.2 AA', body: 'Stories are checked for contrast, labels, focus and target size. Findings appear beside the story, mapped to the criterion.' },
+        { label: 'Links', title: 'Shared links keep working', body: 'Pages moved as the libraries grew. Every link already sent to a reviewer was redirected to the page\'s new home.' },
+      ]}
+    />
+  </Section>
+
+  <Section eyebrow="Volume" title="What that produced.">
+    <Stats
+      stats={[
+        { value: WORK.pullRequests, label: 'merged pull requests', note: `Across both products in ${WORK.year}` },
+        { value: ADMIN.requests, label: 'admin design requests', note: 'Each one a folder of working screens' },
+        { value: PRESTO.teamNameRounds, label: 'review rounds', note: `On Team Name Qualifiers, across ${PRESTO.teamNameTickets} tickets` },
+        { value: <Count of="stories" />, label: 'stories', note: 'Every one with its own link' },
+      ]}
+    />
+  </Section>
+
+  <NextUp href={sb('case-study-design-decisions--docs')} label="Next · 5 of 7" title="Design decisions" />
+</Page>
+</Unstyled>

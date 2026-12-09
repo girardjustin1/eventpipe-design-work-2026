@@ -1,0 +1,17 @@
+node_modules
+dist
+storybook-static
+*.log
+.DS_Store
+.vite
+
+# The booking prototype is built into the Storybook static folder (pnpm build-prototype)
+.storybook/static/prototype/
+
+# Secrets: never commit keys
+.env
+.env.local
+.env.*.local
+
+# Design reference screenshots stay local
+references/

@@ -1,0 +1,46 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import * as Stories_ from './Palette.stories.js'
+import { Go } from '../start-here/_blocks'
+import { Band, Ramp, Role, TokenValue, TypeRow, MotionDemo } from './_specimens'
+import art from '../start-here/patterns/tile-hex.svg'
+import { ramps } from '../_tokens-data.js'
+
+<Meta of={Stories_} />
+
+<Unstyled>
+<div className="sh">
+
+<Band art={art} title="Palette">The raw color ramps. There are 25 families, and each one runs from 50 to 950 in 11 steps. Click any step to copy its variable.</Band>
+
+<div className="sh-section">
+  <h2 className="sh-h2">Brand and neutrals</h2>
+  <p className="sh-sub">Azure is the brand ramp, Navy is the app chrome and the dark surfaces, and Graphite is the neutral ramp. The brand blue itself, #2561FA, is a fixed value and isn't a step on Azure.</p>
+  <div className="fd-ramps">
+    {['Azure', 'Navy', 'Graphite'].map((f) => <Ramp key={f} big ramp={ramps.find((r) => r.family === f)} />)}
+  </div>
+</div>
+
+<div className="sh-section">
+  <h2 className="sh-h2">Status</h2>
+  <p className="sh-sub">The ramps behind danger, warning, success, information and discovery.</p>
+  <div className="fd-ramps">
+    {['Red', 'Yellow', 'Green', 'Blue', 'Violet'].map((f) => <Ramp key={f} ramp={ramps.find((r) => r.family === f)} />)}
+  </div>
+</div>
+
+<div className="sh-section">
+  <h2 className="sh-h2">Every other hue</h2>
+  <p className="sh-sub">Orange and Teal color the second and third chart series. The rest aren't mapped to a role.</p>
+  <div className="fd-ramps">
+    {ramps.filter((r) => !['Azure', 'Navy', 'Graphite', 'Red', 'Yellow', 'Green', 'Blue', 'Violet'].includes(r.family)).map((r) => <Ramp key={r.family} ramp={r} />)}
+  </div>
+  <p className="fd-note">Use a role from the Colors page before a raw step. The dark theme remaps the roles and leaves the ramps alone, so a raw step won't follow it.</p>
+</div>
+
+<div className="fd-foot">
+  <Go to="design-system-foundations-overview--docs" className="sh-link">All foundations</Go>
+  <Go to="foundations-colors--docs" className="sh-link">Next: Colors</Go>
+</div>
+
+</div>
+</Unstyled>

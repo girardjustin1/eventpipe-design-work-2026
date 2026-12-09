@@ -1,0 +1,116 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import landing from './shots/banner-landing.jpg'
+import home from './shots/banner-home.jpg'
+import logo from './shots/banner-logo.jpg'
+import canvas from './shots/banner-canvas.jpg'
+import details from './shots/banner-details.jpg'
+import pack from './shots/banner-export.jpg'
+import chat from './shots/banner-chat.jpg'
+import { Page, PageHeader, Section, Split, ShotRow, Stats, Steps, Columns, DefList, Note, Cta, CtaRow, NextUp, sb } from './ui'
+import { BANNER } from './facts'
+
+<Meta title="Case study/Banner Lab" />
+
+<Unstyled>
+<Page>
+  <PageHeader
+    eyebrow="Case study · 6 of 7"
+    title="Banner Lab: the graphics every event needed."
+    lead="Presto pages were white-labeled per event, so every event needed its own logo and banners. I designed a tool for making them. It cleaned up the logo, generated the banners and showed them on the real Presto pages."
+  />
+
+  <Split
+    eyebrow="What it made"
+    title="One event, branded."
+    shot={{ src: landing, alt: 'A Presto landing page for a sample pond hockey tournament, with a northern lights banner and the event logo centered on it', url: 'Presto landing page · banner from Banner Lab' }}
+  >
+    <p>The banner sat at the top of the landing page and the hotel pages. Presto laid the event's logo and name over it, so the middle of the image had to stay calm and dark.</p>
+    <p>The tool generated a banner from a short description, checked how bright its center was, and cut it to the two sizes Presto used: {BANNER.landing} and {BANNER.hotel}.</p>
+  </Split>
+
+  <Section>
+  <Stats
+    stats={[
+      { value: BANNER.perSet, label: 'backgrounds per request', note: 'Returned by Higgsfield' },
+      { value: BANNER.crops, label: 'sizes from one background', note: `${BANNER.landing} and ${BANNER.hotel}` },
+      { value: BANNER.looks, label: 'logo looks', note: 'Each scored for contrast on a dark banner' },
+      { value: BANNER.pullRequests, label: 'pull requests', note: `Merged ${BANNER.built}, with ${BANNER.tests} automated tests by the last one` },
+    ]}
+  />
+  </Section>
+
+  <Section eyebrow="The flow" title="From a short brief to a set of graphics." intro="Five steps. Each one showed its work, and the cost stayed visible.">
+    <Steps
+      steps={[
+        { title: 'Describe the event.', body: 'A short brief went into a composer. The logo and any reference images could be dropped in with it.' },
+        { title: 'Read the brand.', body: 'Give it a website in the brief and it came back with the logo, colors and fonts. The colors could steer the banner\'s palette.' },
+        { title: 'Clean the logo.', body: `The logo clean-up methods sat side by side, each with its trade-offs. After that there were ${BANNER.looks} looks for dark banners, and each one got a contrast score.` },
+        { title: 'Generate the banners.', body: `The tool expanded the brief into a full prompt and added Presto's banner rules. Higgsfield returned ${BANNER.perSet} backgrounds per request, and each was cut to both sizes.` },
+        { title: 'Preview and export.', body: `The banners were previewed on the real Presto templates, on desktop and phone. The export was ${BANNER.pack} graphics, one at a time or as a zip.` },
+      ]}
+    />
+    <ShotRow
+      strip
+      columns={2}
+      shots={[
+        { src: home, alt: 'Banner Lab home: a composer that asks for a banner description, with saved projects in a list on the left', label: '1 · The brief', note: 'A description, a logo, reference images, or all three.' },
+        { src: logo, alt: 'A logo shown cleaned up four ways, then in seven looks on dark banners, each with a contrast score', label: '3 · The logo', note: 'Clean-up methods and looks compared, each look scored for contrast.' },
+        { src: canvas, alt: 'A canvas with a brand kit, page mockups and three sets of banners side by side', label: '4 · The banners', note: `${BANNER.perSet} backgrounds from one request. Earlier sets stayed on the canvas as history.` },
+        { src: pack, alt: 'A landing page preview beside a list of four graphics to download: two logo sizes and two banner sizes', label: '5 · The export', note: 'The logo at two sizes and the banner at two sizes.' },
+      ]}
+    />
+  </Section>
+
+  <Section eyebrow="Design decisions" title="What I decided, and why." tone="wash">
+    <Columns
+      columns={3}
+      items={[
+        { title: 'No logo in the image.', body: 'Presto laid the logo and event name over the banner. So the tool made backgrounds only, and checked how bright the center was.' },
+        { title: 'One background, cut twice.', body: `The landing banner and the hotel banner came from the same image, cut at ${BANNER.landing} and ${BANNER.hotel}.` },
+        { title: 'Real Presto pages, not lookalikes.', body: 'The preview ran on the real Presto templates. I turned down lookalikes, so a banner was judged where it would be used.' },
+        { title: 'The logo as the only brand setting.', body: 'Colors and fonts couldn\'t be changed on a Presto page, so the tool didn\'t offer them.' },
+        { title: 'A model pick that gives its reason.', body: 'The image model was picked automatically, and the tool stated its reason.' },
+        { title: 'Cost kept visible.', body: 'Logo clean-up ran mostly in the browser at no cost. The paid cut-out ran only on request, and every paid request was logged.' },
+      ]}
+    />
+  </Section>
+
+  <Split
+    flip
+    eyebrow="The second placement"
+    title="The same banner on the hotel pages."
+    shot={{ src: details, alt: 'A Presto hotel details page for the same sample tournament, with a shorter cut of the same banner across the top', url: 'Presto hotel details page · the same banner, shorter' }}
+  >
+    <p>The hotel listings and hotel details pages carried a shorter banner, {BANNER.hotel}. It was the same background as the landing page, cut from its middle band.</p>
+    <p>The preview covered both pages, on desktop and phone, so both cuts could be checked before export.</p>
+  </Split>
+
+  <Section eyebrow="How far it got" title="What worked, and what was a prototype.">
+    <DefList
+      items={[
+        { term: 'Banner Lab Studio', detail: 'The working app. Sign-in was limited to EventPipe accounts. It had real image generation, saved projects and a log of every paid request.' },
+        { term: 'The Storybook', detail: 'The screens, with sample banners in place of live generation, so browsing costs nothing.' },
+        { term: 'Chat Studio', detail: 'The newest design direction. A prototype on sample data, not connected to the working app.' },
+      ]}
+    />
+  </Section>
+
+  <Split
+    eyebrow="Where it was heading"
+    title="Chat Studio, the newest direction."
+    shot={{ src: chat, alt: 'Chat Studio: a conversation showing draft 3 of a set of banners, with the chosen one marked as on the pages', url: 'Chat Studio · a project, draft 3' }}
+  >
+    <p>Chat Studio put the logo, the banners, the pages and the ads into one conversation. Each change made a new draft, and earlier drafts stayed as history.</p>
+    <p>It used core Presto styling, and it paused after each step.</p>
+    <CtaRow>
+      <Cta href={sb('presto-booking-design-system-event-themes-overview--docs')} kind="link">See the six campaigns as event themes in Presto</Cta>
+    </CtaRow>
+  </Split>
+
+  <Note title="My part">
+    I designed the tool and its flow. Claude Code wrote the code alongside me, and the images came from Higgsfield. The events, sponsors and logos in these screens are invented samples.
+  </Note>
+
+  <NextUp href={sb('case-study-results-learnings--docs')} label="Next · 7 of 7" title="Results and learnings" />
+</Page>
+</Unstyled>

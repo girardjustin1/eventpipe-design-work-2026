@@ -1,0 +1,363 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="User Journey/Build Spec" />
+
+# User journey and build spec
+
+This page is the step-by-step spec behind the booking prototype. It covers all
+three booking modes from landing to confirmation, and for each step it lists the
+inputs, required fields, edge cases, events and on-screen copy.
+**Architecture & Conventions** says where each component is and has the mode
+cheat-sheet.
+
+Quoted copy is what the component renders. Where a button has no handler in the
+library, the page says so and names what the prototype does about it.
+
+> **Reminder:** the three modes are **reserve** (a single stay, charged),
+> **hold** (a group or team block, not charged) and **reservations** (several
+> stays at once, charged). The prop names differ by component, so check the
+> cheat-sheet on the Architecture page.
+
+---
+
+## The journey at a glance
+
+The step numbers match the sidebar folders, `01 · Landing` through
+`05 · Confirmation`.
+
+| Step | reserve (single) | hold (group block) | reservations (multiple) |
+| --- | --- | --- | --- |
+| **01 · Landing** | Widget, *Book Reservations* | Widget, *Hold Rooms for Group or Team* | Widget, *Book Reservations* |
+| **02 · Browse** | Cards with *Choose Your Room* | Cards with *Select Rooms* | Same cards, at several hotels |
+| **03 · Details** | Reserve one room, then checkout | Add rooms per night to the cart, across hotels | Reserve rooms at two or more hotels |
+| **04 · Checkout** | Contact, **payment**, review | Review order, **contact and group**, review (no payment) | Contact per reservation, **payment**, review |
+| **05 · Confirmation** | Reservation confirmed | Group Block held | Reservations confirmed |
+
+**Charged?** `reserve` and `reservations` are, and `hold` isn't. A block is held
+and not charged, so it has no payment step, no protection and no totals or taxes.
+
+---
+
+## Global chrome (every step)
+
+- **App shell.** `PageFrame` is `GlobalNav`, a content slot and the footer, and
+  its `cartMode` follows the journey mode (`reserve`, `hold` or `reservations`).
+  The prototype wraps Browse, Details, Checkout and Confirmation in it, while
+  `LandingPage` brings its own nav.
+- **Cart.** With `showCart` left on `auto`, the nav cart shows in `hold` only, and
+  a boolean forces it on or off. The prototype shows it in the group flow, and in
+  the other flows once the cart has a hotel. Landing turns it off, because the
+  cart is empty at that point.
+- **Contact Us dropdown.** It's in the nav under *EventPipe Travel*: **Hours**
+  (Monday through Friday, 8:30am to 5:30pm Eastern Time), **By Phone**
+  `(800) 555-0100` and **By Email** `support@example.com`.
+- **Checkout nav.** The checkout stories use `PageFrame` with `minimal-nav` and
+  `brand="Secure Checkout"`, which leaves the centered brand and nothing else: no
+  Contact Us, Manage Booking or cart. The prototype's checkout keeps the full nav.
+- **Booking timer.** Checkout shows **"Time left to book"** under the rail's price
+  details, in every mode. It counts down from `cart.heldSeconds`, or from 895
+  seconds (14:55) when there's none, and it stops at zero. The note reads:
+  *"Book before the timer runs out to secure this rate. If the timer expires,
+  you'll need to run your search again."*
+
+---
+
+## 01 · Landing
+
+**Component:** `LandingPage.vue` · **Story:** `User Journey / 01 · Landing / Book Reservation` · `Group Block`
+
+- **Purpose:** introduce the event and start a search.
+- **Reads:** `eventName`, `eventDates`, `eventInfo`, `mode` and `showTeams`.
+- **Content:** the nav, the hero (event name and dates), the **Booking Widget**,
+  then the intro, benefits, *Who's Attending?*, *Event Information* and closing
+  text, the display ads and the footer.
+- **Reference event:** *Blue Ridge Youth Soccer Cup 2026*, divisions U9 to U19,
+  Blue Ridge Sportsplex (Fields 1 to 8), July 18 to 19, 2026.
+- **Widget by mode:** `mode` is `reservations` for one stay or several, and
+  `group` for a block. The landing page hands the widget an empty `mode`, so
+  **Booking Type** starts blank and the guest picks *Book Reservations* or
+  *Hold Rooms for Group or Team*.
+- **Team field:** `showTeams` turns it on in either mode, and each landing story
+  has a variant with it and one without. It appears once a booking type is
+  chosen, labeled *Registered Team(s)* for a group and *Registered Team Name*
+  otherwise.
+- **Other fields:** *Check-in - Check-out* is a date range with the flexible
+  pills *Exact dates* and ± 1, 2, 3 or 7 days. Reservations then get
+  **Travelers** (Adults and Children steppers per room, plus *Add another room*),
+  and a group gets **Rooms Needed** (a number).
+- **Action and next step:** the widget's **Search** button has no handler in the
+  library. The prototype reads the booking type, and Rooms Needed for a group,
+  then calls `startFlow` and opens Browse. It doesn't keep the teams, dates or
+  travelers.
+- **Edge cases:**
+  - Team not in the list: *"Dont see your team in the list? Add them"* opens an
+    *Add a team* dialog, and a duplicate name gets *"This team name is already
+    registered."*
+  - The date field shows in both modes, so `showDates` changes nothing today.
+
+---
+
+## 02 · Browse hotels
+
+**Component:** `HotelListPage.vue` and its cards · **Stories:** `User Journey / 02 · Browse Hotels / Book Reservation` · `Group Block`, `Edge Cases / 02 · Browse Hotels / Result States`
+
+- **Purpose:** filter and sort the results, then open a hotel.
+- **Reads:** `flow` (`reserve` or `group`), `state`, `showTeams` and `adSize`.
+  The prototype passes `flow` and turns the team field off.
+- **Layout:** the event hero, the booking widget as a search bar, the filter rail
+  on the left, then the toolbar and results, with an optional ad rail.
+- **Left rail:** `FilterRail`, which opens `MapDialog`. The dialog is a `DsModal`
+  holding `HotelMap` (price pills, clustering) and a radius slider bound both
+  ways to the map's search circle. The *All filters* modal has its own story under
+  `Parts / Left Rail / Search & Filters`.
+- **Toolbar:** `ResultsToolbar` with `SortDropdown`: **Distance** (the default),
+  **Price: Low to High**, **Price: High to Low** and **Rating**. The page has no
+  pagination control, though `Parts / Footer / Pagination` shows one by itself.
+- **Cards:** the list page renders `HotelCardGroup` for both flows, and
+  `HotelCardHorizontal` on phones. It passes `flow` and the button label, which
+  is **"Choose Your Room"** for `reserve` and **"Select Rooms"** for `group`.
+  - `reserve` price block: *From … nightly*, the stay total and *Total includes
+    taxes & fees*.
+  - `group` price block: *STARTING PRICE*, a per-night rate and *Low Rate
+    Guarantee*.
+  - `HotelCardReserve` is a separate Book Reservation card that emits `choose`,
+    and the list page doesn't mount it.
+- **Availability states (per card):** `availability` is `matches`, `partial` or
+  `unavailable`.
+  - In the reserve flow they read **"Fully Available"** (green), **"Adjust your
+    search parameters"** (orange) and **"No availability for selected dates"**
+    (gray).
+  - In the group flow, `matches` gives the rooms available and says the request
+    is matched, and `partial` gives the most rooms the hotel has beside the
+    number requested.
+  - `unavailable` dims the card and mutes its button in both flows.
+  - `HotelCardReserve` calls its states `available`, `unmatched` and
+    `unavailable`, with the same three reserve labels.
+- **Availability panel:** the *Availability* toggle on a card opens
+  `RoomAvailability` inline, with the rooms left per room type and night.
+  `AvailabilityDialog` (a hotel summary and a group rooms grid) has its own
+  story, and no page mounts it.
+- **Result-list states:** `state` is `full`, `partial`, `empty`, `error` or
+  `loading`. A rule and a heading separate the availability blocks:
+  - Off-filter hotels: *"The below hotels have availability for your selected
+    dates but do not match your selected filters"*
+  - No availability: *"The below hotels do not have availability for your
+    selected dates"*
+  - Empty: title *"No properties match your search"*, body *"Try adjusting your
+    filters, widening your search radius, or changing your dates to see more
+    hotels."*, button *"Clear all filters"*.
+  - Error: a title saying the results couldn't load, body *"Something went wrong
+    fetching hotels for your selected dates. Check your connection and try
+    again."*, button *"Try again"*.
+  - Loading: skeleton cards.
+- **Action and next step:** `HotelCardGroup` emits `select`, and the phone card
+  emits `choose` or `select` by flow, but the list page doesn't pass card events
+  up. The prototype catches the click on a card's name or button and calls
+  `openHotel`, which stores the hotel as `journey.active` and opens Details.
+
+---
+
+## 03 · Hotel details and room selection
+
+**Component:** `HotelDetailPage.vue` (`roomsFlow`) · **Stories:** `User Journey / 03 · Hotel Details / Book Reservation` · `Group Block`
+
+- **Purpose:** show the hotel and let the guest pick rooms.
+- **Reads:** the hotel's content props and `roomsFlow`. The prototype builds them
+  for the hotel in `journey.active`.
+- **Sections:** the back button (*"Back to Hotel listing"*, emits **`back`**),
+  Photo Gallery (a mosaic and a *See all N photos* modal), Detail Tabs (Overview,
+  Rooms, Property, Amenities, Policies), Summary Header, About, **Rooms**,
+  Amenities and Policies. The tabs stick to the top while the page scrolls.
+- **Rooms** is `RoomsCarousel`, which is a grid of up to three cards per row and
+  **not a carousel**. `flow` picks the card:
+  - `reserve` gets **`RoomCardReserve`**: the rooms left per night, the price per
+    room per night, the stay total, *Price Details* (opens `PriceDetailsDialog`)
+    and **"Reserve Room"** (emits `reserve`).
+  - `group` gets **`RoomCardGroup`**: a *Rooms per Night* list with a
+    `QuantityStepper` per night, STARTING PRICE and **"Add to Cart"** (emits
+    `add`). Once the room is in the cart the button reads **"Update"**.
+- **Room cards have no image and no amenities list.** The header is the room
+  type and, when set, the max occupancy.
+- **Sold-out edge case (both cards):** when at least one night is unavailable,
+  that night reads **"Sold Out"**, the button is a disabled **"Unavailable"**,
+  and a note reads *"At least one night in your selected range is sold out at
+  this property"*. The card stays in the list.
+- **Action and next step by mode.** `RoomsCarousel` doesn't pass the room events
+  up, so the prototype catches the button click:
+  - reserve: **Reserve Room** adds the hotel to the cart and opens Checkout as
+    `reservation`.
+  - reservations: a second hotel in the cart turns the checkout into
+    `reservations`.
+  - hold: **Add to Cart** sets the held rooms for that room type and shows the
+    added-to-cart toast, and the guest stays on Details. The guest can go back to
+    Browse for rooms at other hotels, then open Checkout from the cart as
+    `group`. The 15-minute hold timer starts with the first room.
+
+---
+
+## 04 · Checkout ("Confirm and pay")
+
+**Component:** `CheckoutPage.vue` (`mode`) with `steps/*` and a sticky `CartReview` rail
+· **Stories:** `User Journey / 04 · Checkout / Book Reservation` · `Group Block`
+
+The left column is a **stepped accordion**, and the right is a **sticky order
+rail** (`CartReview`) with the **timer** under it. The page heading is
+**"Confirm and pay"**. In the charged modes the header also carries
+**Edit reservation** and **Start over**, and the group block gets
+**View Additional Hotels** in their place.
+
+None of those three buttons has a handler in the library. The prototype mounts
+`CheckoutPageExpanded`, the all-at-once layout shown under
+`Eventpipe Labs / Checkout All at Once`, and handles their clicks. **The steps
+differ by mode.**
+
+### reserve (`mode="reservation"`) and reservations (`mode="reservations"`)
+
+1. **Enter contact information** (`StepContactInfo`).
+   - reserve: `ReservationGuests` shows one *Guest Information* block per room,
+     numbered *Room N*. Additional Guests are filled in from the room's occupancy.
+   - reservations: the same per-room forms, grouped under a *Reservation N*
+     heading that carries the hotel's name.
+   - **Required per room:** First name, Last name, Mobile and a valid Email. A
+     room in the United States or Canada also needs a full address. Team Name and
+     any required custom field count too, when they're turned on.
+   - An incomplete step shows its errors and doesn't advance.
+2. **Add a payment method** (`StepPayment`, then `PaymentForm`). The form is
+   **inline and takes a credit card only**. *Credit Card Information* has the
+   accepted-card logos, Cardholder Name, Card Number, Expiration Date (month and
+   year) and Security Code with a tooltip. *Billing Information* has Address
+   Line 1 to 3, Country, and City, State and Postal Code on one row.
+3. **Review your reservation** (`StepReviewReservation`, `flow="reserve"`):
+   - **Protect your stay** offers *Enhanced Booking Protection*. The options are
+     a refundable booking (marked Recommended, $20.66 by default) and a
+     no-refund choice. The sub-line reads *"Select an option to continue."*, and
+     **Book Now** stays disabled until the guest picks one.
+   - **Policies** is `PoliciesAgreement` with one checkbox: *"By clicking this
+     checkbox, I acknowledge that I have read and agree to the Reservation
+     Policies and I authorize Presto to charge the above credit card."* The button
+     reads **"Book Now"** and stays disabled until the box is checked, and then
+     the step emits **`confirm`**.
+   - With several hotels (`reservations`) there's a checkbox **per hotel**, and
+     each one reads *"I have read and agree to [hotel]'s Hotel and Presto
+     Reservation Policies."* Every box has to be checked.
+
+**Rail (`CartReview`):** reserve is a single-stay summary with a **Price details
+card**: nights by rooms by rate, a discount line, **Taxes & Fees** with an info
+tooltip, the Total and *"Rates are quoted in USD ($)."* reservations is
+multi-hotel per-night rows, read-only, **with** the price card.
+
+### hold (`mode="group"`, the group block)
+
+1. **Review order** (`StepReviewOrder`, `mode="hold"`) shows `CartReview` in
+   **hold** mode: collapsible hotels, then rooms, then nights. Quantities are
+   read-only here, and each room has edit and delete actions. It shows the
+   **nightly cost only, with no taxes, fees, totals or price card**, because the
+   block is held and not charged.
+2. **Enter contact & group information** (`StepContactInfo`, `mode="group"`,
+   then `GroupTeamsBlock`). **Required:** First name, Last name, Mobile, Email,
+   **Organization**, **Group Block Name** and at least one team. The team rule
+   drops when `showTeams` is false or the form's `notHolding` flag is set. The
+   block also takes **additional email addresses**.
+3. **Review your reservation** (`StepReviewReservation`, `flow="group"`):
+   - There's **no "Protect your stay"** section, since a block isn't charged, so
+     the step starts at Policies.
+   - **Policies** is a **single** checkbox for all hotels: *"By clicking this
+     checkbox, I acknowledge that I have read and agree to the Hotel and Presto
+     Reservation Policies."* The button reads
+     **"Hold Group Block Now"**, and the step emits **`confirm`**.
+
+There's no payment step in this mode.
+
+- **Action and next step (all modes):** `CheckoutPage` answers `confirm` with a
+  notification, *"Reservation confirmed. A confirmation has been emailed."*, and
+  emits nothing. The prototype catches the click on **Book Now** or
+  **Hold Group Block Now** and opens Confirmation.
+- **Cross-cutting, in the prototype:** **Start over** resets the journey and
+  returns to Landing. **Edit reservation** reopens the hotel's Details page, and
+  **View Additional Hotels** returns to Browse with the cart kept.
+
+---
+
+## 05 · Confirmation
+
+**Component:** `ConfirmationPage.vue` (`mode`) · **Stories:** `User Journey / 05 · Confirmation / Book Reservation` · `Group Block`
+
+- **Structure (all modes):** a success **banner** (check icon, title, *"A
+  confirmation email is on its way."* and a button), then the **Summary**
+  (contact, ID, action buttons, a meta grid and a block per hotel listing rooms
+  per night), then **Policies** per hotel.
+- **By mode:**
+  - **reserve:** banner *"Success! Your reservation is confirmed."*, button *"Book
+    Another Reservation"*, *Reservation Summary*, *Confirmation #*, a Guest row
+    and "(N rooms)". Actions: Copy Booking Link and Print.
+  - **hold:** banner *"Success! Your Group Block is being held."*, button *"Hold
+    Another Group Block"*, *Group Block Summary*, *Group ID*, *Group Block Release
+    Date*, "(N rooms held)", and Organization Name and Group Contact rows.
+    Actions: **Book in Block** (hold only), Copy Booking Link and Print.
+  - **reservations:** banner *"Success! Your reservations are confirmed."*,
+    *Reservations Summary* and one block per stay.
+- **Action and next step:** only **Print** has a handler in the library. The
+  prototype catches the banner button and resets the journey to Landing.
+  *Manage Booking* in the nav emits `manage`, which nothing listens for, and the
+  account page is `User Journey / 06 · Manage Booking / Account`.
+
+---
+
+## Journey state (single source of truth)
+
+The prototype keeps one reactive object in `prototype/src/store.js`, and every
+screen reads it. Computed values in the same file turn `flow` and the cart into
+each component's own mode name.
+
+```js
+export const journey = reactive({
+  screen: 'landing',   // landing | browse | details | checkout | confirmation
+  flow: 'reserve',     // 'reserve' | 'group'
+  active: null,        // the hotel open on Details: { name, city } | null
+  cart: [],            // hotels chosen, each { name, city }
+  cartOpen: false,
+  roomsNeeded: null,   // group flow: Rooms Needed from the landing widget
+})
+```
+
+One hotel in the cart is a single reservation, and two or more is `reservations`.
+The store holds no contact, guest or payment fields.
+
+## Step, emitted event and transition
+
+`HotelListPage` and `RoomsCarousel` don't pass their cards' events up. So the
+prototype listens for clicks at document level, in `prototype/src/App.vue`, and
+the last column names what it calls.
+
+| Step | Component | Event | In the prototype |
+| --- | --- | --- | --- |
+| 01 Landing | `BookingWidget` Search button | none | `startFlow`, then 02 Browse |
+| 02 Browse | `HotelCardGroup` | `select` | `openHotel`, then 03 Details |
+| 02 Browse | `HotelCardHorizontal` (phones) | `choose` or `select` | `openHotel`, then 03 Details |
+| 03 Details | `HotelDetailPage` | `back` | `nav('browse')` |
+| 03 Details | `RoomCardReserve` | `reserve` | `addActiveToCart`, then 04 Checkout |
+| 03 Details | `RoomCardGroup` | `add`, `update`, `remove` | `setRoomInHold`, stays on 03 |
+| 04 Checkout | `StepReviewOrder`, `StepContactInfo`, `StepPayment` | `next` | the next step opens |
+| 04 Checkout | `StepReviewReservation` | `confirm` | `nav('confirmation')` |
+| 05 Confirmation | banner button | none | `resetJourney`, then 01 Landing |
+
+## Edge-case checklist
+
+- [ ] **Browse** renders all five result states, with a rule and a heading
+      between availability blocks (matches, off-filter, no availability).
+- [ ] Cards show their three availability states in each flow, with the right
+      copy and dimming.
+- [ ] **Sold-out rooms** stay in the list with the *Unavailable* state.
+- [ ] **hold** has **no payment step, no protection and no taxes, fees or
+      totals**, in the cart, at checkout and on the confirmation.
+- [ ] **Group contact** requires Organization, Group Block Name and at least one
+      team (unless teams are off), and it takes additional emails.
+- [ ] **reservations** groups guest forms by reservation and policy checkboxes
+      **by hotel**.
+- [ ] **Payment** is credit card only.
+- [ ] The **timer** shows on every checkout. **Edit reservation** and
+      **Start over** sit in the header of the charged checkouts, and the checkout
+      stories use the minimal **Secure Checkout** nav.
+- [ ] Confirmation copy and actions match the mode (Book in Block for hold only).
+- [ ] The **same hotel** carries from Browse through Details, Checkout and
+      Confirmation.

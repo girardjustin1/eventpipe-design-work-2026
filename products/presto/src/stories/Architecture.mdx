@@ -1,0 +1,306 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Start Here/Architecture & Conventions" />
+
+# Architecture and conventions
+
+This page is the map of the Presto booking library, and it's written for a machine
+reader. If you're an **AI agent** extending the system or working on the booking
+prototype, read it first: it says where things are, what to reuse, which
+conventions to match and what each component calls the booking modes.
+
+Paths on this page start at `products/presto/`. The exceptions are `.storybook/`
+and `.github/`, which sit at the repository root. The `pnpm` commands run from
+the root too.
+
+The journey itself, step by step and with its edge cases, is on
+**User Journey / Build Spec**.
+
+---
+
+## Reading the system efficiently
+
+1. **Find the surface** in the sidebar. It's a token or a reusable part
+   (`Design System / Foundations`, `Components`, `App Chrome`), a page in the
+   booking flow (`User Journey / 01 · Landing` through `06 · Manage Booking`) or
+   one of that page's states (`Edge Cases`). **How to browse**, under Start Here,
+   has the sidebar map.
+2. **Locate the source** with the tables below, which go from a need to a sidebar
+   page and a component.
+3. **Reuse before rebuilding**, so check *Shared building blocks* before you write
+   a new part.
+4. **Match the conventions** below: tokens, naming, story shape and the mode
+   cheat-sheet.
+
+---
+
+## Booking modes: the naming cheat-sheet
+
+There are three modes: a single stay, a group or team block, and multiple
+reservations. The prop that sets the mode changes name and values from one
+component to the next. None of these props has a validator, so a wrong string
+falls through to another flow and nothing warns you.
+
+| Component | Prop | Single stay | Group/team block | Multiple reservations |
+| --- | --- | --- | --- | --- |
+| `LandingPage`, `BookingWidget` | `mode` | `reservations`¹ | `group` | `reservations`¹ |
+| `CheckoutPage` | `mode` | `reservation` | `group` | `reservations` |
+| `CartReview`, `ConfirmationPage` | `mode` | `reserve` | `hold` | `reservations` |
+| `HotelDetailPage` | `roomsFlow` | `reserve` | `group` | `reserve` |
+| `HotelListPage` | `flow` | `reserve` | `group` | `reserve` |
+| `RoomsCarousel` | `flow` | `reserve` | `group` | `reserve` |
+| `HotelCardReserve` | `availability` | `available` / `unmatched` / `unavailable` | none | same as single stay |
+| `HotelCardGroup` | `flow` + `availability` | `flow="reserve"` | `flow="group"`, `matches`/`partial`/`unavailable` | same as single stay |
+| `StepReviewOrder`² | `mode` | `reserve` | `hold` | `reserve` |
+| `StepReviewReservation` | `flow` | `reserve` | `group` | `reserve` |
+| `StepContactInfo` | `mode` | `reservation` | `group` | `reservations` |
+| `GlobalNav` / `PageFrame` | `cartMode` | `reserve` | `hold` | `reservations` |
+| `CartFlyout` | `mode` | `reserve` | `hold` | `reservations` |
+| `PoliciesAgreement` | `flow` | `reserve` | `group` | `reserve` |
+
+¹ The widget has two options only: `reservations` (*Book Reservations*) and
+`group` (*Hold Rooms for Group or Team*). One stay or several isn't a widget
+setting. In the prototype it comes from the cart, where a second hotel turns
+`reservation` into `reservations`. `LandingPage` hands its own widget an empty
+`mode`, so the booking type starts unselected there. Its `bookingType` prop
+preselects one for a story.
+
+² `CheckoutPage` mounts `StepReviewOrder` in the group flow only, with `hold`.
+
+**Rules of thumb:** cart and confirmation components use
+`reserve | hold | reservations`, while room, card and policy components use
+`reserve | group`. The checkout page and its contact step use
+`reservation | group | reservations`, and the widget and landing page use
+`reservations | group`. When in doubt, grep the component's `defineProps`.
+
+---
+
+## Where to find things
+
+| If you need | Go to | Reuse |
+| --- | --- | --- |
+| The app shell (nav and footer) around a page | `Design System / App Chrome / Page Frame` | `PageFrame.vue` (`brand`, `cartMode`, `cart`, `showCart`, `minimalNav`) |
+| The top nav and cart fly-out | `Design System / App Chrome / Global Nav & Cart` | `GlobalNav.vue` (+ `CartFlyout`). `minimal` is the checkout nav. Holds the Contact Us dropdown. |
+| The event landing page | `User Journey / 01 · Landing / *` | `LandingPage.vue` (`mode`, `bookingType`, `showTeams`) |
+| The tournament search widget | `User Journey / 01 · Landing / Parts` | `BookingWidget.vue` (`mode`, `showTeams`, `showDates`) |
+| A surface card | `Design System / Components / Layout & Structure / Card` | `DsCard` |
+| A centered modal / dialog | `Design System / Components / Actions / Modal` | `DsModal` (backdrop, ESC, click-out, scroll-lock, header/footer slots, teleported) |
+| A slide-over / drawer | `Design System / Components / Actions / Side Panel` | `DsSidePanel` (`side="right" / "left" / "center"`) |
+| A list / setting row | `Design System / Components / Layout & Structure / List Item` | `DsListItem` |
+| A review score (read-only) | `Design System / Components / Media & Visuals / Rating` | `DsRating` |
+| Expand/collapse rows | `Design System / Components / Layout & Structure / Accordion` | `DsAccordion` |
+| Chip toggle group | `Design System / Components / Forms / Choice Chips` | `DsChoiceChips` |
+| A dual-handle range | `Design System / Components / Forms / Range` | `DsRange` |
+| Nested checkboxes | `Design System / Components / Forms / Checkbox Tree` | `DsCheckboxTree` |
+| A quantity control | `Design System / Components / Forms / Quantity Stepper` | `QuantityStepper.vue` |
+| A phone field with country code | `Design System / Components / Forms / Phone Field` | `checkout/PhoneField.vue` |
+| A toast or a banner | `Design System / Components / Feedback & Status / Toast` · `Banner` | `ds-toast--*` classes for Toast. The Banner page has no component, only an appearance-to-token map. |
+| Filter or sort results | `User Journey / 02 · Browse Hotels / Parts / Left Rail` | `browse/FilterRail.vue`, `browse/Filter.vue` (`type` prop), `browse/SortDropdown.vue` |
+| A consolidated "All filters" modal | `User Journey / 02 · Browse Hotels / Parts / Left Rail / Search & Filters` | `browse/AllFiltersDialog.vue` (accordion sections and a result count, on `DsModal`) |
+| A result list with states | `Edge Cases / 02 · Browse Hotels / Result States` | `browse/HotelListPage.vue` (`flow`, `state`) |
+| A result card | `User Journey / 02 · Browse Hotels / Parts / Results / Hotel Listing Card` | `browse/HotelCardReserve.vue`, `browse/HotelCardGroup.vue` |
+| Group availability inventory | `User Journey / 02 · Browse Hotels / Parts / Results / Availability Dialog` | `AvailabilityDialog.vue` (hotel summary and a group rooms grid) |
+| A map with pins and a search radius | `User Journey / 02 · Browse Hotels / Parts / Left Rail / Hotel Map` | `HotelMap.vue` (+ `lib/googleMaps.js`): `zoomControl`, `clusterMaxZoom`, `searchRadius` (two-way) |
+| A full hotel detail screen | `User Journey / 03 · Hotel Details / *` | `details/HotelDetailPage.vue` (`roomsFlow`) |
+| A room card or the rooms grid | `User Journey / 03 · Hotel Details / Parts / {Book Reservation,Group Block}` | `details/RoomCardReserve.vue`, `details/RoomCardGroup.vue`, `details/RoomsCarousel.vue` (`flow`) |
+| A hero photo gallery (mosaic and modal) | `User Journey / 03 · Hotel Details / Parts / Photo Gallery` | `details/GalleryHero.vue` (+ `DsImageList`) |
+| An amenity (icon and label) or a list of them | `Design System / Components / Typography & Content / Amenity` | `Amenity.vue` + `lib/amenities.js` (the catalog) |
+| A stepped checkout | `User Journey / 04 · Checkout / *` | `checkout/CheckoutPage.vue` (`mode`) + `checkout/steps/*` |
+| A cart or order summary | `User Journey / 04 · Checkout / Parts / Reservation Summary`, `Design System / App Chrome / Cart Flyout` | `CartReview` is the body (`reserve`/`hold`/`reservations`) and `CartFlyout` is the chrome |
+| An inline card payment form | `User Journey / 04 · Checkout / Parts / Book Reservation / Payment` | `checkout/PaymentForm.vue` (+ `lib/paymentLogos.js`), not the earlier dialogs |
+| Per-room reservation guest info | `User Journey / 04 · Checkout / Parts / Book Reservation / Reservation Guests` | `checkout/ReservationGuests.vue` |
+| The group teams block | `User Journey / 04 · Checkout / Parts / Group Block / Contact Info / Teams Block` | `checkout/GroupTeamsBlock.vue` |
+| The policies acknowledgement | `User Journey / 04 · Checkout / Parts / … / Review Reservation / Policies` | `checkout/PoliciesAgreement.vue` (`flow`) |
+| The success page | `User Journey / 05 · Confirmation / *` | `confirmation/ConfirmationPage.vue` (`mode`) |
+| The account page | `User Journey / 06 · Manage Booking / Account` | `managebooking/ManageBooking.vue` + `ProfileEditModal.vue` |
+
+---
+
+## File and folder layout
+
+| Path | Holds |
+| --- | --- |
+| `src/components/*.vue` | Top-level components: primitives (`Ds*`, `Amenity`, `QuantityStepper`) and the shared booking pieces (`GlobalNav`, `PageFrame`, `LandingPage`, `BookingWidget`, `CartReview`, `CartFlyout`, `CartBehavior`, `AddedToCartToast`, `HoldTimerPill`, `HoldTimerBanner`, `AvailabilityDialog`, `HotelMap`, `RoomBookingDialog`, `DateRangeCalendar`, `DisplayAd`). |
+| `src/components/browse/` | Browse Hotels: `HotelListPage`, `HotelCardReserve`, `HotelCardGroup`, `HotelCardHorizontal`, `Filter`, `FilterRail`, `FilterRailFields`, `AllFiltersDialog`, `MapDialog`, `SortDropdown`, `ResultsToolbar`, `SearchSummaryBar`, `RoomAvailability`, and a `filter-rail/` folder with one file per rail field. |
+| `src/components/details/` | Hotel Details: `HotelDetailPage`, `GalleryHero`, `DetailTabs`, `HotelSummaryHeader`, `PropertyFacts`, `AboutProperty`, `RoomsCarousel`, `RoomCardReserve`, `RoomCardGroup`, `AmenitiesSection`, `PoliciesSection`, `PriceDetailsDialog`, and a `concepts/` folder. |
+| `src/components/checkout/` | Checkout: `CheckoutPage`, `OrderSummary`, `ContactGroupForm`, `GroupTeamsBlock`, `ReservationGuests`, `PhoneField`, `PaymentForm`, `PoliciesAgreement` and `steps/` (`StepReviewOrder`, `StepContactInfo`, `StepPayment`, `StepReviewReservation`). Also `CheckoutPageExpanded` (shown under `Eventpipe Labs / Checkout All at Once`), the earlier `AddPaymentDialog` and `PaymentMethodDialog` (shown under `Archive / Old Payment Dialogs`), and `PayWith`, which nothing imports. |
+| `src/components/confirmation/` | `ConfirmationPage` (all three modes). |
+| `src/components/managebooking/` | `ManageBooking`, `ProfileEditModal`. |
+| `src/components/teamname/` | The `Team*` components behind `Design Requests / Team Name Qualifiers`. |
+| `src/stories/<category>/*.stories.js` | Story files. The folder follows the source grouping, and the sidebar placement comes from each story's `title`. `checkout/_fixtures.js`, `browse/_rooms-sample.js` and `_tokens-data.js` hold shared story data. |
+| `src/stories/*.mdx` | Top-level docs pages: `Introduction` (the Start Here overview), `Architecture` (this file) and `UserJourney` (the Build Spec). Other docs pages sit in their folders, such as `start-here/` and `journey/`. |
+| `src/lib/` | Non-visual helpers: `amenities.js` (the amenity catalog), `imagery.js`, `paymentLogos.js`, `googleMaps.js`, `secondaryFees.js`, `unsplash.js`. |
+| `src/css/` | Theme: `ds-palette.scss` (hue ramps), `ds-color-tokens.scss` (semantic color roles), `ds-utilities.scss` (helper classes), `tokens.scss` (spacing, radius, shadow and motion), `typography.scss`, `quasar.variables.scss` (brand), `quasar-core.scss` (Quasar's own styles) and `app.scss` (global styles and overrides). |
+| `prototype/` | The booking prototype: a small app that imports these components. See the prototype section below. |
+| `.storybook/preview.js` | Global Quasar plugin and Q-component registration. |
+| `.storybook/story-order.js` | Sidebar order. `main.js` reads it. |
+
+---
+
+## Design tokens and theming
+
+- **Use DS tokens, not hardcoded hex.** Tokens are CSS custom properties
+  named `--ds-*`:
+  - Palette ramps: `--ds-palette-<hue>-<step>` (e.g. `--ds-palette-navy-900`).
+  - Semantic roles: `--ds-color-text`, `--ds-color-text-subtle`,
+    `--ds-color-surface`, `--ds-color-border`, `--ds-color-border-bold`,
+    `--ds-color-background-brand-bold`, `--ds-color-background-danger-bold`,
+    `--ds-color-text-danger`, `--ds-color-text-success`.
+  - Scales: `--ds-radius-*`, `--ds-duration-fast`, `--ds-ease-standard`, `--ds-shadow-*`.
+
+  Three kinds of hex literal remain in the components on purpose: pure black behind hero photos, because no token has that value; the marker and popup colors that `HotelMap.vue` builds in JavaScript for the Google Maps API; and fallback values inside an existing `var()`.
+- **Primary brand is Navy `#01113E`.** `--ds-color-background-brand-bold` is for
+  actions, and `--ds-color-text-brand` is for brand-colored text such as the nav
+  brand and links. Both point at `--ds-palette-navy-900`.
+- **The checkout page sits on `--ds-palette-neutral-100`.** Its step cards use
+  `--ds-color-surface` with a `--ds-color-border` outline.
+
+---
+
+## Component conventions
+
+- **Components are Vue 3 SFCs with `<script setup>`.** Props go through
+  `defineProps`, events through `defineEmits`, and an imperative API through
+  `defineExpose`.
+- **Quasar is registered globally**, so `<q-*>` tags work with no per-file
+  import. The plugins available are `Notify`, `Dialog` and `Loading` (see
+  `.storybook/preview.js`).
+- **Styles are scoped, with BEM-style names.** There's one prefix per component,
+  then `prefix__element` and `prefix--modifier` (e.g. `.hc__footer`, `.rcr__cta`,
+  `.pmf__grid`). Teleported content (menus, tooltips, the map's info window)
+  renders outside the component, so it needs an unscoped `<style>` block.
+- **State sync has three patterns in use.** The first is `v-model:<name>`, as in
+  `v-model:search-radius` on `HotelMap`. The second is cart state passed down as a
+  prop and reported back by event: `RoomCardGroup` takes `inCart` and emits `add`,
+  `remove` and `update`. The third is `defineExpose({ … })` for an imperative call,
+  such as `clear()` on `CartReview`.
+- **Overlays are primitives.** A centered dialog uses **`DsModal`**, and a
+  slide-over uses **`DsSidePanel`**. Don't hand-roll overlay chrome. Two parts sit
+  outside that rule today: `CartFlyout` carries its own scrim and teleport, and the
+  add-a-team dialog in `BookingWidget` is a `q-dialog`.
+- **`src/lib/amenities.js` is the amenity catalog.** Reference an amenity by `key`
+  and render it with `Amenity`. Don't hardcode an amenity list.
+- Match the comment density and idiom of the file you're editing.
+
+## Story conventions
+
+- **`title` decides sidebar placement**, for example
+  `title: 'User Journey/04 · Checkout/Group Block'`. `.storybook/main.js` puts
+  `Presto Booking` in front of every title. Add `tags: ['autodocs']` for a
+  generated Docs tab.
+- **Keep a story's `id` when it moves.** Almost every story sets `id` in its
+  meta, so a link to it keeps working after the title or folder changes. When you
+  move or rename a story, leave its `id` alone. A new story gets one that starts
+  with `presto-booking-`.
+- **Variants are named exports** (`export const GroupBlock = …`). Full-page
+  components set `parameters: { layout: 'fullscreen' }`.
+- **Each journey step has the same shape:** `Overview`, `Book Reservation`,
+  `Group Block`, `Mobile`, then a `Parts` folder. Inside `Parts` for Hotel Details
+  and Checkout, the `Book Reservation` and `Group Block` sub-folders list their
+  pieces in the same order.
+- Interactive demos use a `render()` with a `setup()` that returns reactive state.
+- **Sidebar order is explicit** in `.storybook/story-order.js`. Presto's block
+  runs `Start Here`, `Design System`, `User Journey`, `Edge Cases`,
+  `Design Requests`, `Eventpipe Labs`, then `Archive`. Add new categories and
+  pages there.
+
+---
+
+## Shared building blocks
+
+### Standardized primitives
+| Component | Path | Story |
+| --- | --- | --- |
+| `DsCard` | `components/DsCard.vue` | Layout & Structure / Card |
+| `DsModal` | `components/DsModal.vue` | Actions / Modal. The centered dialog shell. |
+| `DsSidePanel` | `components/DsSidePanel.vue` | Actions / Side Panel. A slide-over (right, left or center). |
+| `DsListItem` | `components/DsListItem.vue` | Layout & Structure / List Item |
+| `DsRating` | `components/DsRating.vue` | Media & Visuals / Rating |
+| `DsAccordion` | `components/DsAccordion.vue` | Layout & Structure / Accordion |
+| `DsChoiceChips` | `components/DsChoiceChips.vue` | Forms / Choice Chips |
+| `DsRange` | `components/DsRange.vue` | Forms / Range |
+| `DsCheckboxTree` | `components/DsCheckboxTree.vue` | Forms / Checkbox Tree |
+| `QuantityStepper` | `components/QuantityStepper.vue` | Forms / Quantity Stepper |
+
+### Composite and domain building blocks
+| Component / lib | Path | What it is |
+| --- | --- | --- |
+| `PageFrame` | `components/PageFrame.vue` | App shell: `GlobalNav`, a content slot and the footer. `minimalNav` gives the checkout nav, which the checkout stories label "Secure Checkout". |
+| `GlobalNav` + `CartFlyout` | `components/` | Nav (brand, Contact Us dropdown, Manage Booking, cart) with a cart fly-out. The cart shows only for `hold` unless `showCart` forces it. |
+| `BookingWidget` | `components/BookingWidget.vue` | Tournament search: teams, a date range with flexible-date pills, and travelers or rooms needed. `mode` is `reservations` or `group`. |
+| `CartReview` | `components/CartReview.vue` | The cart body. `reserve` is a stay summary and a price card. `hold` is collapsible hotels with per-night steppers and no totals or taxes. `reservations` is multi-hotel per-night rows with a price card. The fly-out, the review-order step and the checkout rail all use it. |
+| `HotelCardReserve` / `HotelCardGroup` | `components/browse/` | Result cards, horizontal or vertical. `HotelCardReserve` is the Book Reservation card (Choose Your Room). `HotelCardGroup` takes a `flow` and serves both, and it's the card `HotelListPage` renders. Each has three availability states and an expandable Availability panel. |
+| `HotelListPage` | `components/browse/HotelListPage.vue` | Result list with a `state` (full, partial, empty, error, loading) and a rule and heading between availability blocks. |
+| `HotelMap` | `components/HotelMap.vue` | Google map with price pills, clustering, the native zoom buttons, a search-radius circle (two-way: the map's zoom and a bound slider) and a placeholder when there's no key. |
+| `Filter` / `SortDropdown` / `AllFiltersDialog` | `components/browse/` | Every filter type through `type`, the sort (Distance, Price: Low to High, Price: High to Low, Rating) and the consolidated modal. |
+| `Amenity` + `lib/amenities` | `components/Amenity.vue`, `src/lib/amenities.js` | The icon-and-label unit and the catalog (helpers `getAmenities`, `popularAmenities`, `filterAmenities`, `amenityGroups`). |
+| Hotel Details set | `components/details/` | `HotelDetailPage`, `GalleryHero`, `DetailTabs`, `HotelSummaryHeader`, `AboutProperty`, `RoomsCarousel`, `RoomCard{Reserve,Group}`, `AmenitiesSection`, `PoliciesSection`, `PriceDetailsDialog`. |
+| `AvailabilityDialog` | `components/AvailabilityDialog.vue` | Group availability modal (on `DsModal`): a hotel summary and a rooms grid in the group flow. No page mounts it. |
+| `CheckoutPage` + `steps/*` | `components/checkout/` | Stepped "Confirm and pay" with a sticky order rail. The steps differ by `mode` (see the Build Spec). |
+| `PaymentForm` | `components/checkout/PaymentForm.vue` | Inline card and billing form (accepted-card logos, expiration, a security-code tooltip). Credit card only. It replaces the earlier dialogs. |
+| `ReservationGuests` | `components/checkout/ReservationGuests.vue` | Per-room guest forms, built from the widget's room and traveler selection. For `reservations` it groups them by reservation. |
+| `GroupTeamsBlock` | `components/checkout/GroupTeamsBlock.vue` | The contact and teams block inside the group contact step. |
+| `PoliciesAgreement` | `components/checkout/PoliciesAgreement.vue` | One policies card for a single hotel, or an accordion for several. `flow` sets the agreement text and the button label. |
+| `ConfirmationPage` | `components/confirmation/ConfirmationPage.vue` | Success banner, Summary and per-hotel Policies. `mode` is `reserve`, `hold` or `reservations`. |
+| `lib/imagery` · `lib/paymentLogos` · `lib/googleMaps` | `src/lib/` | `loadImagery()` returns hotel photos by category, `paymentLogo(name)` returns a card logo, and `loadGoogleMaps()` comes with `hasMapsKey()`. |
+
+---
+
+## The booking prototype
+
+The library is a **prop-driven** component gallery. Pages take their data as props,
+and there's **no router and no shared store** in `src/`. A clickable journey needs
+navigation, shared booking state and shared data, and the prototype in
+`prototype/` adds all three without changing a library file.
+
+- **State and navigation** are in `prototype/src/store.js`. It holds one reactive
+  `journey` object (`screen`, `flow`, `active`, `cart`), a small `nav()` router over
+  five screens, and computed values that turn `flow` into each component's own
+  mode name.
+- **Clicks** are caught in `prototype/src/App.vue` by one document-level handler.
+  The page components don't pass their cards' events up, so the handler reads what
+  was clicked and moves the journey on.
+- **Data** is in `prototype/src/hotels.js` (a 60-hotel sample list) and
+  `prototype/src/fixtures.js`, so the hotel picked in Browse is the hotel shown
+  in Details, Checkout and Confirmation.
+- **Screens** in `prototype/src/screens/*.vue` mount the library's page components
+  with the right props.
+
+Run it from the repository root with `pnpm prototype`, on port 6310.
+`pnpm build-prototype` builds it into `.storybook/static/prototype/`. The
+**User Journey / Build Spec** page has each step's inputs, required fields, edge
+cases and events, and `prototype/README.md` covers the deep links.
+
+---
+
+## Adding a component (checklist)
+
+1. Create the SFC in `src/components/` (or the right `<area>/`).
+2. Use DS tokens and the prefix naming convention, and reuse a shared block if one fits.
+3. Respect the **mode cheat-sheet**, so accept the same prop name and values as
+   the sibling components in that flow.
+4. Add `src/stories/<category>/Name.stories.js` with `title`, `tags: ['autodocs']` and variants.
+5. If it's a new category or page, add it to `.storybook/story-order.js`.
+6. Check it with `pnpm build-storybook`.
+
+## Gotchas
+
+- **`<filter>` is a native SVG tag.** Register the Filter under a distinct tag
+  (e.g. `<browse-filter>`), or Vue's compiler treats it as an SVG element and not
+  your component.
+- **Mode names drift.** The same journey uses `reserve` and `reservation`, or
+  `hold` and `group`, on different components. Check the cheat-sheet.
+- **Notifications, menus and tooltips are teleported.** Style them from an unscoped
+  `<style>` or from global `app.scss` (e.g. `.ds-toast`, `.pmf__tooltip`,
+  `.cr__tooltip`).
+- **Don't set `position` on a notification** (`.ds-toast`). Quasar's leave
+  transition sets it to `position:absolute`, and an override breaks the exit
+  animation.
+- **Maps need an API key.** Without one `HotelMap` shows a placeholder, so never
+  assume a key exists.
+- **`hold` never shows totals or taxes.** The group block is held, not charged,
+  so there's no payment step and no protection, only the nightly cost.
+- **`references/` is gitignored.** Anything put there stays on disk and out of the repo.
+- **Work on a git branch, not `main`.** A push to `main` runs
+  `.github/workflows/pages.yml`, which builds the prototype and the Storybook and
+  publishes them to GitHub Pages.

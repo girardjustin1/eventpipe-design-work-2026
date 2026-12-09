@@ -1,0 +1,94 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import prestoBrowse from './shots/presto-browse.jpg'
+import prestoDetailsM from './shots/presto-details-phone.png'
+import prestoCheckout from './shots/presto-checkout.jpg'
+import adminEvents from './shots/admin-events.jpg'
+import adminTeamEdit from './shots/admin-team-edit.jpg'
+import adminPickup from './shots/admin-pickup.jpg'
+import { Page, Hero, Section, Split, Products, ShotRow, Steps, Columns, Quote, Cta, CtaRow, Count, sb } from './ui'
+import { COMPANY, PRESTO, ADMIN } from './facts'
+
+<Meta title="Start here/Overview" />
+
+<Unstyled>
+<Page>
+  <Hero
+    eyebrow="EventPipe · Product design case study"
+    title="Both sides of an event hotel booking."
+    lead="EventPipe is software for booking hotels around events. I designed the site a guest books on and the platform a housing team runs it from. This is how I approach product design."
+    actions={
+      <CtaRow>
+        <Cta href={sb('case-study-the-problem--docs')} kind="primary">See the approach</Cta>
+        <Cta href={sb('start-here-in-60-seconds--docs')} kind="onDark">The 60-second version</Cta>
+      </CtaRow>
+    }
+    credit="Justin Girard · Lead Product Designer at EventPipe, Feb 2024 to Dec 2026. The only designer."
+    back={{ src: adminEvents, alt: '' }}
+    front={{ src: prestoBrowse, alt: 'The Presto hotel list for an event beside the EventPipe admin events page' }}
+  />
+
+  <Split
+    eyebrow="The company"
+    title="Hotel bookings for tournaments, conventions and team travel."
+    shot={{ src: adminPickup, alt: 'The pickup report in the EventPipe admin: reservations by hotel for one event', href: sb('eventpipe-admin-pages-03-pickup-reports--pickup-reports') }}
+  >
+    <p>A single event can mean dozens of hotels held at negotiated rates for hundreds of guests. EventPipe puts that work in one system.</p>
+    <ul>
+      <li><b>Housing companies and event organizers</b> contract hotels, manage room blocks and track what was booked.</li>
+      <li><b>Guests</b> book their rooms on a site branded for the event.</li>
+      <li><b>The company reports</b> more than {COMPANY.bookings} in hotel bookings on the platform.</li>
+    </ul>
+  </Split>
+
+  <Section eyebrow="The work" title="Two products, designed as one platform." intro="A guest books once, on a phone, and wants to be sure of the price. A housing manager works in the product all day, across many events. The two need different things from the same company.">
+    <Products
+      presto={{
+        lead: 'The booking site a guest sees: find a hotel near the event, pick rooms, check out, manage the booking.',
+        facts: [
+          <><b>{PRESTO.steps} steps</b>, from landing page to managing a booking</>,
+          <><b>{PRESTO.modes} booking modes</b>: one stay, a team's group block, several reservations at once</>,
+          <>Designed for phones first, at {PRESTO.phoneRange}</>,
+          <><b><Count of="prestoStories" /></b> stories across <b><Count of="prestoComponents" /></b> components</>,
+        ],
+        shot: { src: prestoCheckout, alt: 'The Presto checkout: contact details, a hold timer and the reservation summary', href: sb('presto-booking-checkout-experience-book-reservation--page') },
+        cta: <CtaRow><Cta href={sb('presto-booking-user-journey-journey-map--docs')}>The booking journey</Cta><Cta href={PRESTO.prototype}>Try the prototype</Cta></CtaRow>,
+      }}
+      admin={{
+        lead: 'The back office a housing company works in: events, room blocks, pickup, team compliance, fees and guest emails.',
+        facts: [
+          <><b>{ADMIN.pages} admin pages</b> rebuilt in Storybook on one component system</>,
+          <><b>{ADMIN.requests} design requests</b> built as working screens</>,
+          <>A desktop product, built on {ADMIN.controlHeight} controls for dense tables and forms</>,
+          <><b><Count of="adminStories" /></b> stories across <b><Count of="adminComponents" /></b> components</>,
+        ],
+        shot: { src: adminTeamEdit, alt: 'The Team Edit page in the EventPipe admin', href: sb('eventpipe-admin-design-requests-single-team-add-and-delete-screens-03-team-edit-delete--team-edit') },
+        cta: <Cta href={sb('eventpipe-admin-start-here-overview--docs')}>The admin platform</Cta>,
+      }}
+    />
+  </Section>
+
+  <Quote>What a housing manager sets up in one product is what a guest reads in the other.</Quote>
+
+  <Section eyebrow="How I worked" title="Designs you can click, not pictures of designs." tone="wash">
+    <Steps
+      steps={[
+        { title: 'Rebuild the product in code', body: 'Both products were rebuilt as component libraries with shared tokens, so a design starts from what is really there.' },
+        { title: 'Design each request as working screens', body: 'A request becomes real screens in every state it can be in: empty, full, wrong, out of time.' },
+        { title: 'Compare options side by side', body: 'When there is more than one good answer, each option is built and shown in the same place, with its trade-offs.' },
+        { title: 'Hand over the exact thing', body: 'Product and engineering review a link. What they approve is what gets built.' },
+      ]}
+    />
+  </Section>
+
+  <Section eyebrow="Where to go next" title="Pick a way in.">
+    <Columns
+      columns={3}
+      items={[
+        { label: 'The story', title: 'Case study', body: <>The problem, my role, the strategy, the process, the decisions, Banner Lab and what came of them. <Cta href={sb('case-study-the-problem--docs')}>The problem</Cta></> },
+        { label: 'The guest side', title: 'Presto', body: <>The booking journey step by step, its edge cases, and the system it is built from. <Cta href={sb('presto-booking-start-here-overview--docs')}>Presto overview</Cta></> },
+        { label: 'The back office', title: 'EventPipe Admin', body: <>The component system, the rebuilt admin pages and each design request. <Cta href={sb('eventpipe-admin-start-here-overview--docs')}>Admin overview</Cta></> },
+      ]}
+    />
+  </Section>
+</Page>
+</Unstyled>

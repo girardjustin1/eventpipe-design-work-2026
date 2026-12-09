@@ -1,0 +1,193 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Start Here/Architecture & Conventions" />
+
+# Architecture and conventions
+
+This page is the map of the **EventPipe Design System**, the component library for
+EventPipe's admin platform for event hotel room blocks. It's written for a machine
+reader. If you're an **AI agent** extending or editing the system, read it first:
+it says where things live, what to reuse and which conventions to match, so new
+work looks like the work that's already here.
+
+Paths on this page start at `products/admin/`. The exceptions are `.storybook/`,
+`.github/` and `README.md`, which sit at the repository root. The
+`pnpm` commands run from there too.
+
+---
+
+## Reading the system
+
+1. **Find the surface** in the sidebar. It's a token (`Design System / Foundations`),
+   a reusable component (`Design System / Components / <function>`), a scaffold
+   (`Design System / App Chrome`) or a full screen (`App Screens / Admin Pages`).
+   **How to browse**, under Start Here, has the section map, and the Components
+   **Overview** page lists components by function.
+2. **Locate the source** with the tables below, which go from a need to a sidebar
+   page and a component.
+3. **Reuse before rebuilding**, so compose the existing `Ds*` primitives before
+   writing a new one.
+4. **Match the conventions** below: tokens, naming and story shape.
+
+---
+
+## Where to find things
+
+| If you need | Go to | Reuse |
+| --- | --- | --- |
+| A surface card | `Components / Layout & Structure / Card` | `DsCard` |
+| A centered modal / dialog | `Components / Actions / Modal` | `DsModal` (backdrop, ESC, click-out, scroll-lock, header/footer slots, teleported) |
+| A confirm prompt | `Components / Actions / Dialog` | `DsConfirmDialog` |
+| A slide-over / drawer | `Components / Actions / Side Panel` | `DsSidePanel` (`side="right" / "left" / "center"`) |
+| A form field (label above) | `Components / Forms / Form Field` | `DsField` (wraps `DsInput`, `DsSelect`, `DsFileField`) |
+| A text / number / date / payment input | `Components / Forms / Input*` | `DsInput` |
+| A select / multi-select | `Components / Forms / Select` · `Multi-Select` | `DsSelect` |
+| Search input | `Components / Navigation / Search` | `DsSearch` |
+| A list / setting row | `Components / Layout & Structure / List Item` | `DsListItem` |
+| A stat / KPI tile | `Components / Layout & Structure / Stat` | `DsStat` |
+| A label/value grid | `Components / Layout & Structure / Info Grid` | `DsInfoGrid` |
+| Expand/collapse rows | `Components / Layout & Structure / Accordion` | `DsAccordion` |
+| A status pill | `Components / Feedback & Status / Status` | `DsStatus` |
+| An empty state | `Components / Feedback & Status / Empty States` | `DsEmptyState` |
+| A toast / snackbar | `Components / Feedback & Status / Toast` | `$q.notify({ classes: 'ds-toast ds-toast--success' })` |
+| A review score (read-only) | no page of its own; a `Components / Layout & Structure / List Item` example shows it | `DsRating` |
+| Chip toggle group | `Components / Forms / Choice Chips` | `DsChoiceChips` |
+| A dual-handle range | `Components / Forms / Range` | `DsRange` |
+| Nested checkboxes | `Components / Forms / Checkbox Tree` | `DsCheckboxTree` |
+| A transfer list | `Components / Forms / Transfer List` | `DsTransferList` |
+| A file upload | `Components / Forms / File Upload` | `DsFileUpload` |
+| A rich-text editor | no component page | `DsRichTextEditor` |
+| A section header | `Components / Layout & Structure / Section Header` | `DsSectionHeader` |
+| A stack / box / container | `Components / Layout & Structure / *` | `DsStack` · `DsBox` · `DsContainer` |
+| A thumbnail / image grid | `Components / Media & Visuals / *` | `DsThumbnail` · `DsImageList` |
+| Body / heading text | `Components / Typography & Content / *` | `DsText` |
+| The app sidebar + top bar shell | `App Chrome / App Shell` · `App Bar` | `AppShell` · `AppBar` |
+| A page header (title + actions) | `App Chrome / Page Header` | `DsPageHeader` (+ `DsPageToolbar`) |
+| A sticky save/action bar | `App Chrome / Save Bar` | `DsSaveBar` |
+| A full admin page | `App Screens / Admin Pages / *` | Compose the above; see any Admin Pages story for the pattern |
+
+---
+
+## File and folder layout
+
+| Path | Holds |
+| --- | --- |
+| `src/components/*.vue` | The component library: `Ds*` primitives (`DsCard`, `DsModal`, `DsField`, `DsInput`, `DsSidePanel`, `DsListItem`, `DsStat`, `DsStatus`, …) plus the chrome scaffolds `AppBar` and `AppShell`. Flat, apart from a `charts/` folder. |
+| `src/stories/<category>/*.stories.js` | Story files. The folder follows the source grouping, and the sidebar placement comes from each story's `title`. |
+| `src/stories/*.mdx` | MDX pages: `Architecture` (this file), `Colors` and `ComponentsOverview`. |
+| `src/lib/` | Non-visual helpers: `imagery.js`, `paymentLogos.js`, `unsplash.js`. |
+| `src/css/` | Theme: `ds-palette.scss`, `ds-color-tokens.scss` and `tokens.scss` (tokens), `quasar.variables.scss` (brand), `app.scss` (global styles and overrides, including the 40px control height), `typography.scss`. |
+| `.storybook/preview.js` | Global Quasar plugin and Q-component registration. |
+| `.storybook/story-order.js` | Sidebar order. `main.js` reads it. |
+| `.storybook/manager.js` | Manager customizations: the sidebar brand and the admin's "Implementation" panel. |
+
+---
+
+## Design tokens and theming
+
+- **Use DS tokens, not hardcoded hex.** Tokens are CSS custom properties
+  named `--ds-*`:
+  - Palette ramps: `--ds-palette-<hue>-<step>` (e.g. `--ds-palette-azure-600`, `--ds-palette-graphite-200`).
+  - Semantic roles: `--ds-color-text`, `--ds-color-text-subtle`, `--ds-color-surface`, `--ds-color-border`, `--ds-color-border-bold`, `--ds-color-background-brand-bold`, `--ds-color-text-danger`, `--ds-color-text-success`.
+  - Scales: `--ds-radius-*`, `--ds-space-*`, `--ds-duration-fast`, `--ds-ease-standard`, `--ds-shadow-*`.
+- **Primary brand is Azure `#2561FA`.** `--ds-color-background-brand-bold` is for
+  actions and selected states, and `--ds-color-text-brand` is for brand text and links.
+- **Neutrals are Graphite** (`--ds-palette-graphite-*`), for text, borders and surfaces.
+- **The sidebar is EventPipe navy `#01113E`** (`--ds-color-surface-sidebar`). The app
+  bar isn't navy, it sits on `--ds-color-surface`. **Accent green `#15AEB3`** is the
+  logo green, and it's there for accents.
+- **Type is Product Sans** (`--ds-font-family`). **Radius is 4px** at every step of
+  the scale apart from the pill. **Control height is 40px** for standard buttons and
+  for dense outlined single-line fields.
+
+---
+
+## Component conventions
+
+- **Components are Vue 3 SFCs with `<script setup>`.** Props go through `defineProps`,
+  events through `defineEmits`, and an imperative API through `defineExpose`.
+- **Quasar is registered globally**, so `<q-*>` tags work with no per-file
+  import. The plugins available are `Notify`, `Dialog` and `Loading` (see `.storybook/preview.js`).
+- **Styles are scoped, with BEM-style names.** There's one prefix per component, then
+  `prefix__element` and `prefix--modifier`. Teleported content (menus, notifications)
+  needs an unscoped `<style>` block.
+- **State sync has two patterns in use:** `v-model:<name>` (e.g. `v-model:selected`),
+  and `defineExpose({ … })` for imperative APIs such as `open()` and `close()`.
+- **Overlays are primitives.** A centered dialog uses **`DsModal`** (backdrop, ESC,
+  click-out, scroll-lock, mobile-fullscreen, `#header`/`#footer` slots, teleported
+  to `<body>`). A slide-over uses **`DsSidePanel`** (`side="right" / "left" /
+  "center"`). Don't hand-roll overlay chrome.
+- **Forms are label-above.** `DsInput`, `DsSelect` and `DsFileField` compose into
+  **`DsField`**. The 40px control height is set globally in `app.scss`.
+- Match the comment density and idiom of the file you're editing.
+
+## Story conventions
+
+- **`title` decides sidebar placement**, for example
+  `title: 'Design System/Components/Forms/Input'` or
+  `title: 'App Screens/Admin Pages/02 Events'`. The source folder is for
+  organization only, and `.storybook/main.js` puts `EventPipe Admin` in front of every title.
+- **`id` keeps links stable.** A story's URL comes from its `id`, or from its
+  `title` when no `id` is set. A story that pins an `id` in the meta
+  (`id: 'eventpipe-admin-components-forms-input'`) keeps its URL when the title
+  changes. When you move a story to another folder, keep its `id`. A new story
+  doesn't need one.
+- Add `tags: ['autodocs']` for a generated Docs tab.
+- **Variants are named exports** (`export const Default = …`). Full-page and scaffold
+  components set `parameters: { layout: 'fullscreen' }`.
+- Interactive demos use a `render()` with a `setup()` that returns reactive state.
+- **Sidebar order is explicit** in `.storybook/story-order.js`: `Start Here`, then
+  `Design System` (Foundations, Components, App Chrome), `App Screens` (Admin
+  Pages, Sign up ∕ Login), `Design Requests` (newest first) and `Eventpipe Labs`.
+  Add new categories and pages there.
+- **Standalone MDX pages** (an `Overview.mdx` with a `Meta title`) take their URL
+  from the title.
+
+---
+
+## Adding a component (checklist)
+
+1. Create the SFC in `src/components/` (`Ds*` name for a primitive).
+2. Use DS tokens and the prefix naming convention, and reuse a shared primitive if one fits.
+3. Add `src/stories/<category>/Name.stories.js` with a
+   `Design System/Components/<function>/Name` `title`, `tags: ['autodocs']`, and
+   variants.
+4. If it's a new group or page, add it to `.storybook/story-order.js`.
+5. Check it with `pnpm build-storybook`.
+
+## Gotchas
+
+- **Notifications and menus are teleported.** Style them from an unscoped `<style>` or
+  from global `app.scss` (e.g. `.ds-toast`).
+- **Don't set `position` on a notification** (`.ds-toast`). Quasar's leave
+  transition sets it to `position:absolute`, and an override of the same specificity
+  that loads later breaks the exit animation.
+- **The hard 40px control height is for the DS label-above pattern.** A field with
+  Quasar's floating label needs room to move that label up on focus, so it keeps its
+  natural height. Don't force 40px on it.
+- **`references/` is gitignored.** Anything put there stays on disk and out of the repo.
+- **Work on a git branch, not `main`.** A push to `main` runs the GitHub Pages workflow.
+
+---
+
+## Run, customize, deploy
+
+| What you want to change | File |
+| --- | --- |
+| Brand colors, base font, global radius | `src/css/quasar.variables.scss` |
+| Design tokens (palette, color roles, spacing, radius, type) | `src/css/ds-palette.scss`, `src/css/ds-color-tokens.scss`, `src/css/tokens.scss` |
+| Per-component overrides & global CSS (incl. the 40px control height) | `src/css/app.scss` |
+| Sidebar order | `.storybook/story-order.js` |
+| Sidebar logo, favicon | `.storybook/manager.js`, `.storybook/static/` |
+| The designed docs pages (Start Here and the overviews) | `src/stories/start-here/` (`_blocks.js`, `start-here.css`) |
+| The Foundations pages (one `.mdx` beside each foundations story) | `src/stories/foundations/` (`_specimens.js`, `foundations.css`); they read token values from the page at run time |
+| Components | `src/components/` (`Ds*` primitives + `AppBar` / `AppShell`) |
+| Stories | `src/stories/<category>/*.stories.js` |
+
+1. `pnpm storybook`, then open <a href="http://localhost:6300" target="_blank">localhost:6300</a>.
+2. Edit any file above, and the canvas hot-reloads.
+3. Use the **Controls** and **Docs** tabs on each story to check props and variants.
+4. `pnpm build-storybook` writes a static site to `storybook-static/`.
+
+A push to `main` runs `.github/workflows/pages.yml`, which builds the Storybook and
+publishes it to GitHub Pages. See `README.md` for details.

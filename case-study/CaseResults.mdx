@@ -1,0 +1,63 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { Page, PageHeader, Section, Compare, Columns, Stats, Note, Cta, CtaRow, Count, sb } from './ui'
+import { WORK, ADMIN, PRESTO } from './facts'
+
+<Meta title="Case study/Results & learnings" />
+
+<Unstyled>
+<Page>
+  <PageHeader
+    eyebrow="Case study · 7 of 7"
+    title="What came of it."
+    lead="Where each piece of work stood at the end of 2026, and what I would carry to the next product."
+  />
+
+  <Section eyebrow="Outcomes" title="Where each request ended up.">
+    <Compare
+      head={['Request', 'Product', 'Status', 'What it changed']}
+      rows={[
+        ['GB Reminder Controls', 'Admin', 'In production', 'Housing staff control when group-block reminders go out, with validation and a conflict check.'],
+        ['Teams Management Communications', 'Admin', 'Mostly in production', 'Notification preferences, default emails and compliance reminders, at company and event level.'],
+        ['Multiple Secondary Fees', 'Admin', 'Design completed', 'Up to three secondary fees on an event, carried through settings, hotel sync and the reservation summary.'],
+        ['Team Name Qualifiers', 'Both', 'Approved', 'One searchable team list for guests, with the admin settings that feed it.'],
+        ['Custom Fees', 'Presto', 'Approved', 'Event fees shown to the guest in the price details and the reservation summary.'],
+        ['Single-Team Add and Delete', 'Admin', 'Designed, in review', 'Add or delete one team from its own page, in place of a bulk upload.'],
+      ]}
+    />
+  </Section>
+
+  <Section eyebrow="The systems" title="What now exists.">
+    <Stats
+      stats={[
+        { value: <Count of="components" />, label: 'components', note: 'Two themes of one framework' },
+        { value: ADMIN.pages, label: 'admin pages', note: 'Rebuilt from production on the system' },
+        { value: `${PRESTO.steps} × ${PRESTO.modes}`, label: 'journey steps by modes', note: 'The whole guest journey' },
+        { value: WORK.pullRequests, label: 'merged pull requests', note: `In ${WORK.year}` },
+      ]}
+      caption="No usage or revenue figures are quoted in this case study. Those are the company's to publish."
+    />
+  </Section>
+
+  <Section eyebrow="Learnings" title="What I would do again." tone="wash">
+    <Columns
+      columns={2}
+      items={[
+        { label: '1', title: 'A working screen settles what a picture starts', body: 'Reviews got shorter once feedback was about a screen someone could click. Questions about states stopped coming up late, because the states were already there.' },
+        { label: '2', title: 'Design both sides of a setting together', body: 'Fees and team names each had an admin half and a guest half. Designing them as one request caught the mismatches a ticket per product would have missed.' },
+        { label: '3', title: 'Keep the options that lost', body: 'The alternatives to a decision stay in the library beside the one that was chosen. The reasoning survives, and nobody has to argue it again from memory.' },
+        { label: '4', title: 'The system pays for itself on the second request', body: 'The first request built the components. Every one after it started from real pages and spent its time on the problem.' },
+      ]}
+    />
+  </Section>
+
+  <Note title="Credit">
+    <p>Requirements came from EventPipe's product managers, and the shipped features were built by its engineers. I designed both products and built the prototypes in this library, with Claude Code writing the code alongside me.</p>
+  </Note>
+
+  <CtaRow>
+    <Cta href={sb('presto-booking-user-journey-journey-map--docs')} kind="primary">Open the booking journey</Cta>
+    <Cta href={sb('eventpipe-admin-design-requests-overview--docs')} kind="secondary">Browse the admin requests</Cta>
+    <Cta href={PRESTO.prototype} kind="secondary">Try the booking prototype</Cta>
+  </CtaRow>
+</Page>
+</Unstyled>

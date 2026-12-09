@@ -1,0 +1,64 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { Go } from '../start-here/_blocks'
+import tileArcs from '../start-here/patterns/tile-arcs.svg'
+import { CAMPAIGN_LIST } from './_campaigns.js'
+
+<Meta title="Design System/Event Themes/Overview" />
+
+<div className="sh">
+
+<div className="sh-band" style={{ '--sh-art': `url("${tileArcs}")` }}>
+  <div className="sh-eyebrow">Design System</div>
+  <h1 className="sh-h1">Event themes</h1>
+  <p className="sh-lede">One booking site, dressed for each event. A housing company runs many events, and each one needs to look like itself: its own name, emblem, banner and color. These six sample events use the same pages and components. Only the theme values change.</p>
+</div>
+
+<div className="sh-section">
+  <h2 className="sh-h2" id="what-a-theme-sets">What a theme sets</h2>
+  <p className="sh-sub">Five values. Everything else on the page, from the booking widget to the hotel cards, stays as it is.</p>
+  <div className="sh-tablewrap"><table className="sh-table">
+    <thead><tr><th>Value</th><th>Where it shows</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Brand name</th><td>The housing company's name in the top bar.</td></tr>
+      <tr><th scope="row">Event</th><td>The event's name and dates in the banner, and the copy under the booking widget.</td></tr>
+      <tr><th scope="row">Emblem</th><td>The event's logo in the banner, in place of the EventPipe logo.</td></tr>
+      <tr><th scope="row">Banner</th><td>The photo behind the banner. A dark layer over it keeps the white text readable.</td></tr>
+      <tr><th scope="row">Brand color</th><td>Buttons, links and outlines. Each sample color keeps white text above a 7:1 contrast ratio.</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div className="sh-section">
+  <h2 className="sh-h2" id="the-sample-events">The sample events</h2>
+  <p className="sh-sub">Each opens as a landing page and a hotel list, on a desktop and on a phone.</p>
+  <div className="sh-grid sh-grid--2">
+    {CAMPAIGN_LIST.map((t) => {
+      const id = `design-system-event-themes-${t.label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`
+      return (
+        <div className="sh-card" key={t.key}>
+          <div style={{ position: 'relative', height: 150, borderRadius: 8, overflow: 'hidden', backgroundImage: `linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.5)), url(${t.banner})`, backgroundSize: 'cover', backgroundPosition: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <img src={t.logo} alt={`${t.eventName} emblem`} style={{ maxHeight: 96, maxWidth: '58%', width: 'auto', height: 'auto', margin: 0 }} />
+          </div>
+          <div className="sh-chips">
+            <span className="sh-chip sh-chip--quiet">{t.sport}</span>
+            <span className="sh-chip sh-chip--quiet"><span style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 10, background: t.color, marginRight: 6 }} />{t.color}</span>
+          </div>
+          <h3 className="sh-card__title sh-noc">{t.eventName}</h3>
+          <p className="sh-card__text">Booked through {t.brand}. {t.eventDates}.</p>
+          <div className="sh-links">
+            <Go to={`${id}--landing`} story>Landing</Go>
+            <Go to={`${id}--browse-hotels`} story>Browse hotels</Go>
+            <Go to={`${id}--mobile-landing`} story>On a phone</Go>
+          </div>
+        </div>
+      )
+    })}
+  </div>
+</div>
+
+<div className="sh-section">
+  <h2 className="sh-h2" id="sample-data">Sample data</h2>
+  <p className="sh-sub">The six events, their emblems and the companies named here are invented. The banner photos and emblems are generated images and show no real venue. They are the same six campaigns shown in the Banner Lab chapter of the case study.</p>
+</div>
+
+</div>

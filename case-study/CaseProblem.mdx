@@ -1,0 +1,76 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import prestoBrowseM from './shots/presto-browse-phone.png'
+import adminEvents from './shots/admin-events.jpg'
+import { Page, PageHeader, Section, Split, Columns, Quote, Note, Cta, NextUp, sb } from './ui'
+import { COMPANY, PRESTO } from './facts'
+
+<Meta title="Case study/The problem" />
+
+<Unstyled>
+<Page>
+  <PageHeader
+    eyebrow="Case study · 1 of 7"
+    title="One booking, two very different users."
+    lead="Event housing does not work like ordinary travel booking. The person who books a room and the person who manages the block of rooms want opposite things from the same system."
+  />
+
+  <Section eyebrow="The business" title="What EventPipe does.">
+    <Columns
+      columns={3}
+      items={[
+        { label: 'Before the event', title: 'Contract the hotels', body: 'A housing company sends requests to hotels near the venue, agrees rates and holds blocks of rooms.' },
+        { label: 'While booking is open', title: 'Get guests into rooms', body: 'Teams, families and attendees book on a site made for that event. Inventory updates as they book.' },
+        { label: 'After the event', title: 'Reconcile what happened', body: 'Stays are checked against what was contracted, and commissions are invoiced from the result.' },
+      ]}
+    />
+  </Section>
+
+  <Split
+    eyebrow="The guest"
+    title="Books once, on a phone, and wants to be sure."
+    shot={{ phone: true, src: prestoBrowseM, alt: 'The Presto hotel list on a phone: price per night, total, distance and availability', href: sb('presto-booking-browse-hotels-mobile--hotel-list-page') }}
+  >
+    <p>A parent booking a room for a tournament weekend is doing something they do a few times a year. They need to see quickly:</p>
+    <ul>
+      <li><b>Which hotel</b> is close to where their team plays.</li>
+      <li><b>What it costs in total</b>, with fees and taxes.</li>
+      <li><b>That the room is theirs</b>, and how to change it later.</li>
+    </ul>
+    <p>Presto is the site they do it on. It has to work in {PRESTO.modes} ways: one stay, a block of rooms held for a team, or several reservations at once.</p>
+  </Split>
+
+  <Split
+    flip
+    eyebrow="The housing team"
+    title="Runs hundreds of bookings, all day, across many events."
+    shot={{ src: adminEvents, alt: 'The events list in the EventPipe admin with reservation and room-night counts for each event', href: sb('eventpipe-admin-pages-02-events--events') }}
+  >
+    <p>A housing manager lives in the admin platform. Their work is volume and exceptions:</p>
+    <ul>
+      <li><b>Dozens of hotels</b> and hundreds of reservations for a single event.</li>
+      <li><b>Teams that must book</b> through approved hotels, and reminders to the ones that have not.</li>
+      <li><b>Fees, emails and rules</b> that differ from one event to the next.</li>
+    </ul>
+    <p>They need dense tables, fast filters and settings they can trust.</p>
+  </Split>
+
+  <Quote>What a housing manager sets up in one product is what a guest reads in the other.</Quote>
+
+  <Section eyebrow="The design problem" title="Three things had to be true at once.">
+    <Columns
+      columns={3}
+      items={[
+        { label: '1', title: 'Two products that feel like one company', body: 'The booking site and the back office have different users and different jobs, so they should not look the same. They should still clearly come from the same place.' },
+        { label: '2', title: 'A change on one side shows up on the other', body: 'A fee an admin adds is a line a guest pays. A team an admin registers is a name a guest picks. Each request had to be designed on both sides.' },
+        { label: '3', title: 'Nothing lost between design and build', body: 'A picture of a screen leaves out most of its states. Product and engineering needed to see every state before agreeing to build it.' },
+      ]}
+    />
+  </Section>
+
+  <Note title="Where the facts come from">
+    <p>The description of the business is the company's own, from <Cta href="https://www.eventpipe.com/" kind="inline">eventpipe.com</Cta>, including its figure of more than {COMPANY.bookings} in hotel bookings. The users' needs are described from the product itself: every one of them is a screen in this library.</p>
+  </Note>
+
+  <NextUp href={sb('case-study-my-role--docs')} label="Next · 2 of 7" title="My role" />
+</Page>
+</Unstyled>

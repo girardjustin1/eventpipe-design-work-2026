@@ -1,0 +1,55 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { Page, PageHeader, Section, Columns, DefList, Note, Cta, Count, NextUp, sb } from './ui'
+
+<Meta title="Start here/How to read this" />
+
+<Unstyled>
+<Page>
+  <PageHeader
+    eyebrow="Start here · A map"
+    title="How to read this library."
+    lead="This site is two things at once: a case study of my design work at EventPipe, and the two working design systems that work was done in. Pick the amount of time you have."
+  />
+
+  <Section>
+    <Columns
+      columns={4}
+      items={[
+        { label: '1 minute', title: 'The short version', body: <>One page, four points. <Cta href={sb('start-here-in-60-seconds--docs')}>In 60 seconds</Cta></> },
+        { label: '5 minutes', title: 'The case study', body: <>The problem, then the decisions that shaped both products. <Cta href={sb('case-study-the-problem--docs')}>The problem</Cta></> },
+        { label: '15 minutes', title: 'One request, start to finish', body: <>A spec, four options, a decision and a clickable prototype. <Cta href={sb('eventpipe-admin-design-requests-single-team-add-and-delete-overview--docs')}>Single-Team Add and Delete</Cta></> },
+        { label: '30 minutes', title: 'The products in full', body: <>Every step of the guest journey, in every booking mode. <Cta href={sb('presto-booking-user-journey-journey-map--docs')}>Journey map</Cta></> },
+      ]}
+    />
+  </Section>
+
+  <Section eyebrow="The sidebar" title="What each section holds." intro="The first two sections tell the story. The two below them are the products in full, with their main folders already open.">
+    <DefList
+      items={[
+        { term: 'Start here', detail: 'The overview, the one-minute version and this map.' },
+        { term: 'Case study', detail: 'The problem, my role, how the two products relate, how the work was done, the design decisions, Banner Lab and what came of them.' },
+        { term: 'Presto Booking', meta: <><Count of="prestoStories" /> stories</>, detail: <>The guest booking site. Its design system, the booking journey step by step, the edge cases of that journey, and the requests designed on top of it. <Cta href={sb('presto-booking-start-here-overview--docs')}>Presto overview</Cta></> },
+        { term: 'EventPipe Admin', meta: <><Count of="adminStories" /> stories</>, detail: <>The back office. Its design system, the admin pages rebuilt on it, each design request with its screens and components, and early concepts. <Cta href={sb('eventpipe-admin-start-here-overview--docs')}>Admin overview</Cta></> },
+      ]}
+    />
+  </Section>
+
+  <Section eyebrow="Inside each product" title="The same order in both.">
+    <Columns
+      columns={3}
+      items={[
+        { label: 'First', title: 'Design System', body: 'Foundations (color, type, spacing), then components grouped by what they do, then the app chrome.' },
+        { label: 'Then', title: 'The product', body: 'Presto: the User Journey and its Edge Cases. Admin: the App Screens. Whole pages, built from the components above.' },
+        { label: 'Then', title: 'Design Requests', body: 'One folder per request: an overview, the screens, the components made for it, and a prototype where there is one.' },
+      ]}
+    />
+  </Section>
+
+  <Note title="Reading a story">
+    <p>A story is one screen or one component in one exact state. The <b>Docs</b> tab shows a component's states together. The toolbar above a story switches the viewport: Presto is designed for phones, so its pages are worth opening at 390.</p>
+    <p>The two products have different themes. This library loads the right one for whichever page you are on, so each screen looks as it does in its product.</p>
+  </Note>
+
+  <NextUp href={sb('case-study-the-problem--docs')} label="Next" title="Case study: the problem" />
+</Page>
+</Unstyled>

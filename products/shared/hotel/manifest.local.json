@@ -1,0 +1,330 @@
+{
+  "exterior": [
+    {
+      "file": "exterior-01.jpg",
+      "alt": "Modern city hotel at dusk",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "exterior-02.jpg",
+      "alt": "Suburban hotel entrance",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "exterior-03.jpg",
+      "alt": "Beachfront resort hotel",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "exterior-04.jpg",
+      "alt": "Brick boutique hotel on a corner",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "exterior-05.jpg",
+      "alt": "Mountain lodge hotel",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "exterior-06.jpg",
+      "alt": "Airport hotel at twilight",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "exterior-07.jpg",
+      "alt": "Desert resort hotel",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "exterior-08.jpg",
+      "alt": "Lakeside hotel at sunrise",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "exterior-09.jpg",
+      "alt": "Downtown convention hotel",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "exterior-10.jpg",
+      "alt": "Hotel with a long veranda",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    }
+  ],
+  "lobby": [
+    {
+      "file": "lobby-01.jpg",
+      "alt": "Bright modern lobby",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "lobby-07.jpg",
+      "alt": "Lobby lounge with a coffee bar",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "lobby-04.jpg",
+      "alt": "Coastal lobby with rattan seating",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "lobby-02.jpg",
+      "alt": "Boutique lobby with a fireplace",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "lobby-06.jpg",
+      "alt": "Lodge lobby with a stone fireplace",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "lobby-05.jpg",
+      "alt": "Minimal lobby with a communal table",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "lobby-09.jpg",
+      "alt": "Desert resort lobby",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "lobby-10.jpg",
+      "alt": "Lakeside lobby",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "lobby-03.jpg",
+      "alt": "Atrium lobby",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "lobby-08.jpg",
+      "alt": "Art deco lobby",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    }
+  ],
+  "rooms": [
+    {
+      "file": "rooms-01.jpg",
+      "alt": "King room with a city view",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "rooms-02.jpg",
+      "alt": "Room with two queen beds",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "rooms-04.jpg",
+      "alt": "Coastal room with two queen beds",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "rooms-06.jpg",
+      "alt": "King room with a brick wall",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "rooms-07.jpg",
+      "alt": "Mountain view room with two beds",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "rooms-05.jpg",
+      "alt": "Compact king room",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "rooms-08.jpg",
+      "alt": "Desert-toned king room",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "rooms-10.jpg",
+      "alt": "Green room with two queen beds",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "rooms-09.jpg",
+      "alt": "Corner king room with skyline views",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "rooms-03.jpg",
+      "alt": "King room with wood paneling",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    }
+  ],
+  "suites": [
+    {
+      "file": "suites-04.jpg",
+      "alt": "Family suite with a separate bedroom",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "suites-01.jpg",
+      "alt": "One-bedroom suite with a kitchenette",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "suites-02.jpg",
+      "alt": "Ocean view suite",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "suites-03.jpg",
+      "alt": "Loft suite with a dining table",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    }
+  ],
+  "pool": [
+    {
+      "file": "pool-03.jpg",
+      "alt": "Rooftop pool at sunset",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "pool-02.jpg",
+      "alt": "Indoor pool",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "pool-01.jpg",
+      "alt": "Resort pool with loungers",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "pool-04.jpg",
+      "alt": "Family pool with a splash area",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    }
+  ],
+  "dining": [
+    {
+      "file": "dining-02.jpg",
+      "alt": "Hotel restaurant in the evening",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "dining-01.jpg",
+      "alt": "Breakfast room",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "dining-04.jpg",
+      "alt": "Terrace dining at dusk",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "dining-03.jpg",
+      "alt": "Grab-and-go cafe",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    }
+  ],
+  "bar": [
+    {
+      "file": "bar-01.jpg",
+      "alt": "Lobby bar",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "bar-02.jpg",
+      "alt": "Rooftop bar at sunset",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    }
+  ],
+  "spa": [
+    {
+      "file": "spa-01.jpg",
+      "alt": "Spa treatment room",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "spa-02.jpg",
+      "alt": "Spa relaxation lounge",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    }
+  ],
+  "bathroom": [
+    {
+      "file": "bathroom-01.jpg",
+      "alt": "Bathroom with a walk-in shower",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "bathroom-02.jpg",
+      "alt": "Marble bathroom with a soaking tub",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    }
+  ],
+  "views": [
+    {
+      "file": "views-01.jpg",
+      "alt": "City view from a room at dusk",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    },
+    {
+      "file": "views-02.jpg",
+      "alt": "Ocean view from a balcony",
+      "credit": "Generated sample",
+      "creditUrl": ""
+    }
+  ],
+  "guests": [
+    {
+      "file": "guest-portrait.jpg",
+      "alt": "Hotel guest",
+      "credit": "Amir Seilsepour",
+      "creditUrl": "https://unsplash.com/@amiresel"
+    }
+  ]
+}

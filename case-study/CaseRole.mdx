@@ -1,0 +1,96 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import { Page, PageHeader, Section, Columns, DefList, Steps, Stats, Note, Cta, NextUp, sb } from './ui'
+import { ROLE, WORK, ADMIN } from './facts'
+
+<Meta title="Case study/My role" />
+
+{/* Copy on this page was written with the GJ Copywriter Agent from Justin's resume
+    and master profile. Change wording there first, so the two stay in step. */}
+
+<Unstyled>
+<Page>
+  <PageHeader
+    eyebrow="Case study · 2 of 7"
+    title="My role at EventPipe."
+    lead="I was EventPipe's only designer, and five departments sent me work. So I set up systems and automated design work. This is what I built and how a request moved."
+  />
+
+  <Section>
+    <Stats
+      stats={[
+        { value: ROLE.title, label: 'EventPipe', note: ROLE.employment },
+        { value: ROLE.dates, label: 'In the role', note: 'The only designer' },
+        { value: ROLE.departments.length, label: 'departments', note: 'Sent requests to design' },
+      ]}
+    />
+  </Section>
+
+  <Section
+    eyebrow="Role and teams"
+    title="One designer, five departments."
+    intro="I joined EventPipe in February 2024 as Lead Product Designer, full-time and remote, and stayed until December 2026. I was the only designer there, and requests came from five departments, so I spent most of my time setting up systems and automating design work."
+  >
+    <DefList
+      items={[
+        { term: 'Product', detail: 'Their written specs came back as working screens in Storybook, linked from the ticket.' },
+        { term: 'Engineering', detail: 'A live Storybook to refer to after merge, with implementation notes on some admin stories.' },
+        { term: 'Sales', detail: 'Branded booking pages to demo, made in Presto Brand Studio.' },
+        { term: 'Executive team', detail: 'Sent requests, like the other four departments.' },
+        { term: 'Account representatives', detail: 'Sent requests too.' },
+      ]}
+    />
+  </Section>
+
+  <Section
+    eyebrow="The design systems"
+    title="Five systems, two of them here."
+    intro="There are five systems in all. You're looking at two of them here: the Presto booking site's and the admin platform's. Both were in daily use. The other three live elsewhere, apart from Banner Lab, which has its own chapter."
+    tone="wash"
+  >
+    <Columns
+      columns={2}
+      items={[
+        { label: 'In this library', title: 'Presto booking design system', body: <>Vue 3, Quasar and Storybook, with three booking flows: reservation, group block and multiple reservations. <Cta href={sb('presto-booking-start-here-overview--docs')}>Open Presto</Cta></> },
+        { label: 'In this library', title: 'Admin platform design system', body: <>{ADMIN.pages} of the admin platform's pages rebuilt on it in Storybook, plus {ADMIN.requests} design requests. <Cta href={sb('eventpipe-admin-start-here-overview--docs')}>Open the admin</Cta></> },
+      ]}
+    />
+    <div className="cs-gap" />
+    <Columns
+      columns={3}
+      items={[
+        { label: 'Not in this library', title: 'EventPipe Design System v2', body: 'A shared TypeScript component library, and the single source of truth for UI and style.' },
+        { label: 'Partly in this library', title: 'Presto Brand Studio', body: <>An AI-assisted page creator, so sales could demo branded booking pages. Its banner tool, Banner Lab, has its own chapter. <Cta href={sb('case-study-banner-lab--docs')}>Banner Lab</Cta></> },
+        { label: 'Not in this library', title: 'Slide design system', body: `${ROLE.slideTemplates} slide templates that export to editable Google Slides.` },
+      ]}
+    />
+  </Section>
+
+  <Section
+    eyebrow="Between departments"
+    title="How a request moved."
+    intro={`A request with a ticket took five steps, from a written spec to a live Storybook. In ${WORK.year}, ${WORK.pullRequests} pull requests were merged across the two repos.`}
+  >
+    <Steps
+      steps={[
+        { title: 'A ticket with a spec.', body: 'The request arrived as a Linear ticket with a written spec. The spec and the requirements came from product.' },
+        { title: 'Working screens on a branch.', body: 'I designed it as working screens in Storybook, on a branch, and Claude Code wrote the prototype code alongside me.' },
+        { title: 'A preview link to review.', body: 'Each admin pull request got its own preview link. I shared the link for review before the merge.' },
+        { title: 'The link on the ticket.', body: 'The Storybook link went into the ticket, in a section called "Design example". The ticket moved to In Progress, then In Review.' },
+        { title: 'A live reference after merge.', body: 'Once it merged, the live Storybook was the reference for engineering. Some admin stories also carry an "Implementation" panel with Vue and Quasar reference code for engineers.' },
+      ]}
+    />
+  </Section>
+
+  <Section
+    eyebrow="Why it was set up this way"
+    title="The aim."
+    intro="The point of all this was that product owners, stakeholders and developers review a working prototype before anything is built. I was after shorter requirement reviews, a product validated sooner, and an early check on scope and feasibility with developers."
+  />
+
+  <Note title="My part">
+    <p>I designed the systems and the screens. Claude Code wrote the prototype code alongside me. Requirements came from product managers, and EventPipe's engineers built the shipped features. This library is design system and prototype work, not production code.</p>
+  </Note>
+
+  <NextUp href={sb('case-study-two-products-one-platform--docs')} label="Next · 3 of 7" title="Two products, one platform" />
+</Page>
+</Unstyled>

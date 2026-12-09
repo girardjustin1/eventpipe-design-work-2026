@@ -1,0 +1,116 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Design System/Components/Charts/Overview" />
+
+# Charts
+
+The EventPipe chart catalog is a set of Vue components on the design system tokens, organized **by chart type**. Line, Area, Bar and Stacked Bar share one set of props, and the other four types have props of their own. Each type has its own page in the sidebar, with a story for each example. All data in this section is **synthetic** (`src/stories/charts/fixtures/`), with fixed dates and values.
+
+## Chart types and when to use each
+
+| Type | Use it for | Component | Stories |
+| --- | --- | --- | --- |
+| **Line** | Change over time, 1–5 series; current vs. previous period | `DsLineChart` | [Line](?path=/docs/eventpipe-admin-components-charts-line--docs) |
+| **Area** | Volume or cumulative growth over time; stacked composition over time | `DsAreaChart` | [Area](?path=/docs/eventpipe-admin-components-charts-area--docs) |
+| **Bar** | Comparing categories; grouped periods; horizontal for long labels | `DsBarChart` | [Bar](?path=/docs/eventpipe-admin-components-charts-bar--docs) |
+| **Bar List** | Ranked top-N breakdown with long labels (hotels, customers): a bar, a label and a value per row, no axis | `DsBarList` | [Bar List](?path=/docs/eventpipe-admin-components-charts-bar-list--docs) |
+| **Stacked Bar** | Composition per category; 100% breakdown; single-row share bar | `DsStackedBarChart` | [Stacked Bar](?path=/docs/eventpipe-admin-components-charts-stacked-bar--docs) |
+| **Donut** | Part-to-whole for 2–5 parts, with a center metric | `DsDonutChart` | [Donut](?path=/docs/eventpipe-admin-components-charts-donut--docs) |
+| **Sparkline** | A word-sized trend beside a number or in a table row | `DsSparkline` | [Sparkline](?path=/docs/eventpipe-admin-components-charts-sparkline--docs) |
+| **Metric Card** | A headline number, a period comparison and a trend | `DsMetricCard` | [Metric Card](?path=/docs/eventpipe-admin-components-charts-metric-card--docs) |
+
+Shared building blocks: [Chart Card](?path=/docs/eventpipe-admin-components-charts-shared-elements-chart-card--docs) · [Header](?path=/docs/eventpipe-admin-components-charts-shared-elements-header--docs) · [Legend](?path=/docs/eventpipe-admin-components-charts-shared-elements-legend--docs) · [Tooltip](?path=/docs/eventpipe-admin-components-charts-shared-elements-tooltip--docs) · [States](?path=/docs/eventpipe-admin-components-charts-shared-elements-states--docs) · [Data Table](?path=/docs/eventpipe-admin-components-charts-shared-elements-data-table--docs)
+
+Not a chart? A single number with no trend is a [Stat](?path=/docs/eventpipe-admin-components-layout-structure-stat--docs). A long list of exact values is a Table.
+
+## Catalog and experimental
+
+| Status | What |
+| --- | --- |
+| **Catalog** | Everything under Line, Area, Bar, Bar List, Stacked Bar, Donut, Sparkline, Metric Card and Shared Elements. These are the components in `src/components/charts/`. |
+| **Experimental** | [Research: Renderer Comparison](?path=/docs/eventpipe-admin-components-charts-research-renderer-comparison--docs). Unovis prototypes, there for evaluation only. Unovis is a devDependency and is imported only from `src/stories/charts/research/`. |
+
+**Chart.js 4** draws Line, Area, Bar, Stacked Bar and Donut. Sparkline is inline SVG and Bar List is plain HTML, so neither one touches the renderer. Chart.js is imported in one file, `src/components/charts/internal/chartjs.js`, and no Chart.js configuration object is part of a public prop. Swapping the renderer would mean replacing that module and the two components that call it, `CartesianChart.vue` and `DsDonutChart.vue`.
+
+## Shared visual rules
+
+- **Color comes only from tokens.** Categorical series use `--ds-color-chart-1` to `--ds-color-chart-5` **in fixed order**. In the light theme the order is brand blue (#2561FA), Orange 600, Teal 600, Violet 600 and Yellow 700. The dark theme swaps slots 1 and 4 for Blue 500 and Violet 500. A previous-period or "Other" series uses `--ds-color-chart-comparison` (Graphite), and so does any series past the fifth. Keep the order: the token file records it as the color-vision safety mechanism, checked on adjacent pairs in light and dark.
+- **Color follows the entity.** Slots are assigned by series and not by rank or visibility, so hiding a series doesn't repaint the rest.
+- **Comparison series** (`comparison: true`) are neutral, dashed on lines, and drawn behind.
+- **Marks:** 2px straight lines with no smoothing, a 4px rounded data end on plain bars, a 1px surface stroke on stacked segments and a 2px one on donut slices, value gridlines in `--ds-color-chart-grid`, and no gridlines on the category axis.
+- **Text** takes text tokens (`--ds-color-text`, `-subtle`) and not the series color. Canvas axes read their font from the element, so they come out in Product Sans too.
+- **One value axis.** Two measures on different scales get two charts.
+- **Status colors** (`--ds-color-chart-positive` / `-negative`) are kept for good and bad meaning. The Metric Card delta pairs the color with an icon and text, and Sparkline takes it through `tone`.
+
+## Light and dark
+
+The Storybook **Theme** toolbar (the paintbrush) drives Quasar's own `Dark` plugin, so it does more than repaint the canvas background. Dark mode sets `body.body--dark`, and the dark tokens in `src/css/ds-theme-dark.scss` hang off that class. Canvas charts resolve their colors from the tokens on their own element and re-render when Quasar's dark state changes. Legends, tooltips, cards and sparklines use `var(--ds-color-*)` directly.
+
+- Theme state is set on **every** story render, so it can't leak from one story to the next.
+- The **Dark** and **Light** stories force a theme. In the Docs view they render inside a local `.ds-theme-dark` or `.ds-theme-light` scope, so one story doesn't flip the whole page.
+- **Decision pending:** the design system had no dark tokens before this section. `ds-theme-dark.scss` is the smallest set that charts, cards, legends and tooltips need, with surfaces on the Navy ramp to match Quasar's `$dark`. Components outside Charts weren't audited against it.
+
+## Responsive behavior
+
+Charts fill their container's width, and `height` is fixed in px (`size` for Donut). They lay out again when the container resizes, with no page reload. Line and Area thin out their axis ticks, while the bar charts keep every category label and truncate it past `maxLabelLength` (the full text is in the tooltip and the table). The Chart Card header wraps its controls under the title when they don't fit, and the Donut legend moves below the ring with `legend-position="bottom"`. Every chart type except Sparkline has a **Mobile** story at 360px. Prefer **horizontal** bars on narrow screens.
+
+## Formatting
+
+Charts, legends, tooltips, tables and metric cards format through `src/components/charts/chartFormat.js`, so a value reads the same wherever it appears. The locale is fixed to en-US and dates are formatted in **UTC**, which means a date never shifts a day with the viewer's timezone.
+
+| `valueFormat` | Tooltip / table | Axis |
+| --- | --- | --- |
+| `number` | 12,480.5 | 9,500 below 10,000, then 12.5K |
+| `compact` | 12.5K | 12.5K |
+| `currency` | $48,210.55 | $48.2K |
+| `currency-compact` | $48.2K | $48.2K |
+| `percent` (expects a **ratio**, 0.184) | 18.4% | 18% |
+
+| `labelFormat` (ISO `YYYY-MM-DD` labels) | Axis | Tooltip / table |
+| --- | --- | --- |
+| `day` | Sep 1 | Tue, Sep 1, 2026 |
+| `month` | Sep | September 2026 |
+| `month-year` | Sep 2026 | September 2026 |
+| `category` | as given (truncated) | as given |
+
+Period deltas (`formatDelta`) show a sign and one decimal (+14.2%). From a zero baseline they read **New**, two zeros read **0%**, and a missing side reads **No comparison**.
+
+## Missing, zero and empty
+
+These are three different facts, and the catalog keeps them apart:
+
+| Case | Data | What renders |
+| --- | --- | --- |
+| **Missing** | `null` in `data` | A gap on lines, no bar on bars, "No data" in the tooltip and the table, and a note under the chart. An isolated value keeps a dot. |
+| **Zero** | `0` | A mark on the baseline. An all-zero chart adds the note "Every reported value in this period is zero." |
+| **All missing** | every value `null` | "No values reported", with the line "The period has no reported values. This is not the same as zero." |
+| **Empty** | no labels or no series | "No data for this period". |
+
+There's also **Loading** (a skeleton at plot height) and **Error** ("Couldn't load this chart", with a Retry button that emits `@retry`).
+
+## Accessibility
+
+- The five canvas charts (Line, Area, Bar, Stacked Bar and Donut) each carry a text summary in `aria-label`, generated from the data or set with `ariaLabel`, and a **visually hidden data table** with the exact values. That hidden table always stays. Sparkline is an SVG with `role="img"` and a label, and Bar List is an HTML list.
+- The visible table sits behind the Chart Card's **View more** button. It opens a modal and moves focus to the row search, and focus returns to the button on close. The table holds the same values, and it adds a search by label or value, sortable columns (`aria-sort`, missing values last), toggles for the series columns and a live "Showing N of M rows" count.
+- The canvas charts work from the keyboard. Tab reaches the plot. The arrow keys move the tooltip (Left and Right, or Up and Down on horizontal bars), and Esc closes it. Line, Area and the bar charts also take Home and End.
+- On Line, Area and the bar charts, legend items are toggle buttons with `aria-pressed`, and the last visible series can't be hidden. The Donut legend is a static list.
+- Identity isn't carried by color alone. Two or more series get a legend unless `showLegend` is turned off, comparison series are also dashed, and Metric Card deltas carry an icon and text.
+- Each categorical color is at least 3:1 against the chart surface in both themes.
+- What's drawn on a canvas can't be read as text, which is why the hidden data table exists.
+
+## Open decisions
+
+**Decided:** Chart.js is the renderer. The [Renderer Comparison](?path=/docs/eventpipe-admin-components-charts-research-renderer-comparison--docs) draws the same data in Chart.js and Unovis and explains the call.
+
+Two things are still to be decided:
+
+1. **Adopt the dark tokens** in `ds-theme-dark.scss` as a system-wide decision, or replace them, and audit the components outside Charts.
+2. **Adopt the categorical order** (`--ds-color-chart-1` to `-5`) as the design system's data visualization palette.
+
+The Payments screens already use the catalog. The Dashboard tiles are `DsMetricCard`, Disputes uses `DsBarChart` and `DsLineChart`, and the Balances and Dispute By share bars are `DsStackedBarChart` with `bare`. The Payments chart concepts, which are proposals put up for approval, are the stories named "Chart concept · …".
+
+## Deferred chart types
+
+These aren't built, on purpose, and there are no empty placeholders for them:
+
+- **Scatter / bubble**, **heatmap**, **funnel**, **gauge / radial progress**, **combo (bar + line)**, **maps / Sankey / network**. A combo chart tends to turn into a dual-axis chart, which the one-value-axis rule above rules out. Sankey, network and maps are where Unovis would be worth another look.
