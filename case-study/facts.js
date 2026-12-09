@@ -52,7 +52,8 @@ export const BANNER = {
   crops: 2, // sizes cut from each background
   looks: 7, // ways the logo is drawn for a dark banner, each scored for contrast
   pack: 4, // graphics in one export: the logo at two sizes, the banner at two sizes
-  pullRequests: 24, // merged, 21 October to 4 November 2026 (25 opened; #5 closed unmerged). Checked against the repo backup, 8 Dec 2026
+  pullRequests: 25, // opened 21 October to 4 November 2026 (Justin's figure, 9 Dec 2026)
+  merged: 24, // #5 was closed unmerged. Checked against the repo backup, 8 Dec 2026
   built: 'Oct 21 to Nov 4, 2026',
   tests: 160, // automated tests at the last pull request
 }
